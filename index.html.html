@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>IGCSE Physics Study Hub</title>
+<meta name="claude:search" content="A free Cambridge IGCSE Physics (0625) revision website for students in Botswana. Read short notes for all six syllabus topics, key equations, diagrams, an exam practice section with worked hard problems, a quiz by topic, an interactive Ohm's law demo, and ask an AI physics tutor questions. Looks like a school exercise book with graph-paper grid.">
+<style>
+:root{--bg:#ffffff;--grid:#e3ecf5;--ink:#14213d;--mute:#4a5873;--blue:#75aadb;--blue-d:#1d5a96;--panel:#f1f6fb;--line:#c9d8e8;--ok:#1b7f4a;--bad:#b3261e;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1726;--grid:#18243a;--ink:#e8eef8;--mute:#9db0cc;--blue:#75aadb;--blue-d:#9cc4ec;--panel:#16213a;--line:#2b3b5a;--ok:#5fd19a;--bad:#ff8a80}}
+:root[data-theme="dark"]{--bg:#0f1726;--grid:#18243a;--ink:#e8eef8;--mute:#9db0cc;--blue:#75aadb;--blue-d:#9cc4ec;--panel:#16213a;--line:#2b3b5a;--ok:#5fd19a;--bad:#ff8a80}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:28px 28px}
+main{max-width:720px;margin:0 auto;padding:0 18px 48px}
+h1,h2,h3{font-family:Rockwell,"Roboto Slab",Georgia,serif;line-height:1.2;margin:0}
+.stripe{height:14px;background:linear-gradient(var(--ink) 0 3px,#fff 3px 5px,var(--ink) 5px 9px,#fff 9px 11px,var(--ink) 11px 14px);border-bottom:6px solid var(--blue)}
+header{padding:28px 0 8px}
+h1{font-size:clamp(30px,8vw,46px)}
+.sub{color:var(--mute);max-width:48ch;margin:10px 0 0}
+section{margin-top:40px}
+h2{font-size:26px;margin-bottom:6px}
+.lead{color:var(--mute);margin:0 0 16px;max-width:54ch}
+.lab{background:var(--panel);border:2px solid var(--ink);border-radius:4px;padding:18px;margin-top:22px}
+.eq{font-family:Rockwell,Georgia,serif;font-size:clamp(34px,11vw,52px);margin:4px 0}
+.eq b{color:var(--blue-d)}
+label{display:block;margin-top:10px;font-weight:600}
+input[type=range]{width:100%;accent-color:var(--blue-d);height:32px}
+.bar{height:22px;border:2px solid var(--ink);border-radius:3px;background:var(--bg);overflow:hidden;margin-top:8px}
+.bar i{display:block;height:100%;background:var(--blue);width:0;transition:width .25s}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+button,.btn,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+.tab{padding:9px 12px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);border-radius:4px;font-weight:700}
+.tab[aria-selected=true]{background:var(--ink);color:var(--bg)}
+details{border-bottom:1px solid var(--line);background:var(--bg)}
+summary{padding:14px 4px;font-weight:700;font-family:Rockwell,Georgia,serif;font-size:18px;cursor:pointer}
+details[open] summary{color:var(--blue-d)}
+details ul{margin:0 0 14px;padding-left:22px}
+details li{margin:6px 0}
+.q{font-size:19px;font-weight:600;margin:6px 0 12px}
+.opt{display:block;width:100%;text-align:left;padding:12px 14px;margin:8px 0;border:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:4px}
+.opt:hover{border-color:var(--blue-d)}
+.opt.ok{border-color:var(--ok);background:var(--panel);color:var(--ok);font-weight:700}
+.opt.no{border-color:var(--bad);color:var(--bad)}
+.fb{min-height:1.6em;color:var(--mute);margin:8px 0}
+.go{padding:12px 18px;border:2px solid var(--ink);background:var(--ink);color:var(--bg);border-radius:4px;font-weight:700}
+.go:disabled{opacity:.5}
+.meta{color:var(--mute);font-size:15px}
+select{padding:9px;border:2px solid var(--ink);background:var(--bg);border-radius:4px;max-width:100%}
+.wa{display:inline-block;padding:14px 20px;background:var(--ink);color:var(--bg);border-radius:4px;font-weight:700;text-decoration:none;margin-top:6px}
+.tutor{border-left:8px solid var(--blue);padding:4px 0 4px 16px}
+.log{max-height:60vh;overflow-y:auto;margin:6px 0}
+.b{padding:10px 14px;margin:8px 0;border-radius:4px;white-space:pre-wrap;overflow-wrap:anywhere}
+.b.me{background:var(--ink);color:var(--bg);margin-left:12%}
+.b.ai{background:var(--bg);border:2px solid var(--line);margin-right:6%}
+textarea{width:100%;min-height:76px;padding:10px;border:2px solid var(--ink);border-radius:4px;background:var(--bg);resize:vertical}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.chip{padding:8px 12px;border:2px solid var(--line);background:var(--bg);border-radius:20px;font-size:15px}
+.chip:hover{border-color:var(--blue-d)}
+.tag{font:600 12px system-ui,sans-serif;border:1px solid var(--blue-d);color:var(--blue-d);border-radius:3px;padding:0 5px;margin-right:6px;white-space:nowrap}
+.seg{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:18px}
+.seg b{margin-right:4px}
+.tab[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.papers{margin:0;padding-left:20px}
+.papers li{margin:6px 0}
+.eqs{columns:2 240px;column-gap:24px;margin:0;padding:0;list-style:none}
+.eqs li{padding:6px 0;border-bottom:1px solid var(--line);break-inside:avoid}
+.dg{margin:14px 0}
+.dg svg{width:100%;max-width:460px;height:auto;display:block}
+.dg figcaption{color:var(--mute);font-size:14px;margin-top:4px;max-width:56ch}
+.dg text{fill:var(--ink);font:12px system-ui,sans-serif}
+.dg .a{stroke:var(--ink);fill:none;stroke-width:1.6}
+.dg .b{stroke:var(--blue-d);fill:none;stroke-width:2.6}
+.dg .d{stroke:var(--mute);fill:none;stroke-width:1.3;stroke-dasharray:4 3}
+.dg .f{fill:var(--blue)}
+.dg .w{fill:var(--bg);stroke:var(--ink);stroke-width:1.6}
+.dg .k{fill:var(--ink)}
+.dg .m{fill:var(--mute)}
+.sol{margin:8px 0 14px;border-left:4px solid var(--blue);padding-left:12px;border-bottom:0}
+.sol summary{font:700 16px system-ui,sans-serif;padding:8px 0}
+#hardlist>details>p{margin:0 0 10px}
+#welcome{position:fixed;inset:0;z-index:50;overflow:auto;background:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:28px 28px;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+.wcard{min-height:100%;max-width:460px;margin:0 auto;padding:44px 22px 20px;display:flex;flex-direction:column;justify-content:center}
+.wcard h1{font-size:clamp(30px,9vw,42px)}
+.wsub{color:var(--mute);margin:12px 0 24px;max-width:38ch}
+.wmode{display:flex;gap:8px;margin-bottom:14px}
+.wmode .tab{flex:1}
+.wf label{margin-top:12px}
+.wf input[type=email],.wf input[type=password],.wf input[type=text]{width:100%;padding:12px;border:2px solid var(--ink);border-radius:4px;background:var(--bg);color:var(--ink);font:inherit;margin-top:4px}
+.wf .go{width:100%;margin-top:14px}
+.wshow{display:flex;gap:8px;align-items:center;font-weight:400;margin-top:10px}
+.wmsg{min-height:1.5em;margin:10px 0 0;color:var(--bad)}
+.wmsg.ok{color:var(--ok)}
+.linkb{background:none;border:0;padding:8px 0;color:var(--blue-d);text-decoration:underline;font:inherit}
+.credit{margin:30px 0 0;font-size:12px;color:var(--mute);text-align:center}
+.acct{margin:14px 0 0}
+footer{margin-top:44px;color:var(--mute);font-size:14px}
+:focus-visible{outline:3px solid var(--blue-d);outline-offset:2px}
+</style>
+</head>
+<body>
+<div id="welcome" role="dialog" aria-modal="true" aria-labelledby="wt">
+<div class="wcard">
+<h1 id="wt">Welcome to the IGCSE Physics Study Hub</h1>
+<p class="wsub">Notes, diagrams, quizzes and hard exam problems for Cambridge IGCSE Physics.</p>
+<div id="wbody"></div>
+<p class="credit">@Romeo47985</p>
+</div>
+</div>
+<div class="stripe"></div>
+<main>
+<header>
+<p class="meta acct" id="acct" hidden></p>
+<h1>IGCSE Physics Study Hub</h1>
+<p class="sub">Revision notes, equations, quizzes and an AI tutor for Cambridge IGCSE Physics (0625). Free to use on your phone.</p>
+<div class="seg" role="group" aria-label="Course level"><b>I am studying:</b><button class="tab" id="tC" aria-pressed="false">Core</button><button class="tab" id="tS" aria-pressed="true">Extended (Core + Supplement)</button></div>
+</header>
+
+<div class="lab" aria-label="Ohm's law demo">
+<div class="meta">Try it: change the current and resistance</div>
+<div class="eq"><b id="v">12</b> V = <span id="iv">2</span> A × <span id="rv">6</span> Ω</div>
+<label for="i">Current: <span id="io">2</span> A</label>
+<input id="i" type="range" min="1" max="10" value="2">
+<label for="r">Resistance: <span id="ro">6</span> Ω</label>
+<input id="r" type="range" min="1" max="20" value="6">
+<div class="bar" aria-hidden="true"><i id="vb"></i></div>
+<div class="meta">V = I × R. Double the current and the voltage doubles too.</div>
+</div>
+
+<section id="notes">
+<h2>Revision notes</h2>
+<p class="lead">The six syllabus topics, numbered as in the Cambridge syllabus. Points marked Supplement are for Extended students only. Tap a topic, then a section.</p>
+<div class="tabs" role="tablist" id="tabs"></div>
+<div id="topics"></div>
+</section>
+
+<section id="ask">
+<h2>Ask the physics tutor</h2>
+<p class="lead">Stuck on a topic or a calculation? Ask in your own words.</p>
+<div class="chips" id="chips"></div>
+<div class="log" id="log" aria-live="polite"></div>
+<textarea id="ta" placeholder="Type your physics question here" aria-label="Your question"></textarea>
+<button class="go" id="send">Ask</button>
+<p class="meta">The tutor is an AI and can make mistakes. Check important answers against your notes, the syllabus or your teacher.</p>
+</section>
+
+<section id="quiz">
+<h2>Test yourself</h2>
+<p class="lead">Pick a topic, answer, and see the right answer straight away.</p>
+<label for="qt">Topic</label>
+<select id="qt"></select>
+<div class="lab" id="qbox"></div>
+</section>
+
+<section id="hard">
+<h2>Hardest exam problems</h2>
+<p class="lead">Multi-step problems that need several equations at once. Try each one on paper first, then open the worked solution. These are original practice questions, not past papers. Use g = 9.8 N/kg.</p>
+<ul class="papers">
+<li>Write the equation, then substitute the numbers with units, then give the answer with its unit.</li>
+<li>Keep all the digits on your calculator and round only the final answer.</li>
+<li>Give the final answer to the same number of significant figures as the least precise data value.</li>
+</ul>
+<div id="hardlist"></div>
+</section>
+
+<section id="eqs">
+<h2>Equations to know</h2>
+<p class="lead">You are not given a formula sheet in the exam, so learn these.</p>
+<ul class="eqs" id="eqlist"></ul>
+</section>
+
+<section id="exam">
+<h2>The exam papers</h2>
+<p class="lead">Everyone sits three papers. Your level decides which two theory papers.</p>
+<ul class="papers">
+<li><b>Core:</b> Paper 1 (45 min, 40 multiple-choice questions) and Paper 3 (1 h 15 min, 80 marks). Grades C to G.</li>
+<li><b>Extended:</b> Paper 2 (45 min, 40 multiple-choice questions) and Paper 4 (1 h 15 min, 80 marks). Grades A* to G.</li>
+<li><b>Practical:</b> Paper 5 (practical test, 1 h 15 min) or Paper 6 (alternative to practical, 1 h). Both are 40 marks and worth 20%.</li>
+<li>Papers 1 and 2 are worth 30% each and Papers 3 and 4 are worth 50%.</li>
+</ul>
+</section>
+
+<section id="tutor">
+<div class="tutor">
+<h2>Need help in a lesson?</h2>
+<p class="lead">IGCSE physics tutoring, online or in person in Gaborone. Your first lesson is free.</p>
+<a class="wa" id="wa" href="#tutor">Email me to book a lesson</a>
+<p class="meta">Or write to <b>r59386588@gmail.com</b></p>
+</div>
+</section>
+
+<footer>Written from the Cambridge IGCSE Physics 0625 syllabus for 2026, 2027 and 2028 (version 2, December 2025). These are short revision notes, not the full syllabus, so always check the official document. Not produced or endorsed by Cambridge.</footer>
+</main>
+<script>
+var EMAIL="r59386588@gmail.com";
+var TUTOR_URL="";
+function $(x){return document.getElementById(x)}
+$("wa").href="mailto:"+EMAIL+"?subject="+encodeURIComponent("Physics lesson")+"&body="+encodeURIComponent("Hi, I would like to book a physics lesson.");
+var iEl=$("i"),rEl=$("r");
+function ohm(){var a=+iEl.value,b=+rEl.value;$("io").textContent=a;$("ro").textContent=b;$("iv").textContent=a;$("rv").textContent=b;$("v").textContent=a*b;$("vb").style.width=(a*b/200*100)+"%"}
+iEl.oninput=rEl.oninput=ohm;ohm();
+
+function F(w,h,cap,inner){return '<figure class=dg><svg viewBox="0 0 '+w+' '+h+'" role=img aria-label="'+cap+'">'+inner.replace(/([^"'\s])\/>/g,"$1 />")+'</svg><figcaption>'+cap+'</figcaption></figure>'}
+function C(x,y,r,c){return '<circle class='+(c||"f")+' cx='+x+' cy='+y+' r='+r+'/>'}
+function lamp(x,y){return C(x,y,10,"w")+'<path class=a d="M'+(x-7)+','+(y-7)+'l14,14m0,-14l-14,14"/>'}
+function cell(x,y){return '<path class=a d="M'+(x-10)+','+y+'h20M'+(x-5)+','+(y+10)+'h10"/>'}
+var D={};
+D["1.2"]=F(380,190,"Left: on a distance–time graph the gradient is the speed. Right: on a speed–time graph the area under the line is the distance travelled. Supplement: the gradient of a speed–time graph is the acceleration.",
+'<text x=36 y=14>distance vs time</text><text x=226 y=14>speed vs time</text><path class=a d="M36,26V160H172M226,26V160H362"/><path class=b d="M36,160H78L128,70Q150,68 164,32"/><text x=40 y=152>at rest</text><text x=112 y=122>constant</text><text x=112 y=135>speed</text><text x=58 y=42>speeding up</text><path class=b d="M226,160L262,86H306L346,160"/><text x=262 y=78>constant speed</text><text x=248 y=146>speeding up</text>');
+D["1.5"]=F(320,190,"Load–extension graph of a spring. The graph is straight up to the limit of proportionality. Supplement: the gradient of the straight part is the spring constant k.",
+'<path class=a d="M40,20V160H270"/><text x=46 y=14>load</text><text x=222 y=178>extension</text><path class=b d="M40,160L150,66Q190,38 240,32"/>'+C(150,66,4)+'<text x=160 y=92>limit of proportionality</text><text x=108 y=136>straight part:</text><text x=108 y=150>gradient = k</text>')
++F(340,172,"A beam balanced on a pivot. The beam is balanced when the clockwise moment equals the anticlockwise moment: F₁ × d₁ = F₂ × d₂.",
+'<rect class=w x=40 y=78 width=260 height=10/><path class=f d="M170,88L158,118H182Z"/><path class=a d="M85,30V74m-5,-7l5,7l5,-7M265,30V74m-5,-7l5,7l5,-7"/><text x=92 y=44>F₁</text><text x=272 y=44>F₂</text><path class=d d="M85,88V150M265,88V150"/><path class=a d="M85,145H265M85,140v10M170,140v10M265,140v10"/><text x=122 y=162>d₁</text><text x=212 y=162>d₂</text><text x=150 y=132>pivot</text>');
+D["2.1"]=(function(){var s='<rect class=w x=10 y=24 width=100 height=100/><rect class=w x=130 y=24 width=100 height=100/><rect class=w x=250 y=24 width=100 height=100/><text x=60 y=16 text-anchor=middle>Solid</text><text x=180 y=16 text-anchor=middle>Liquid</text><text x=300 y=16 text-anchor=middle>Gas</text>';
+for(var i=0;i<4;i++)for(var j=0;j<4;j++)s+=C(28+i*20,44+j*20,7);
+[[150,50],[172,60],[195,48],[212,62],[158,80],[182,84],[205,92],[218,80],[150,106],[172,104],[196,112],[218,106]].forEach(function(p){s+=C(p[0],p[1],7)});
+[[265,60,22,-10],[320,48,-18,12],[300,84,16,16],[270,108,20,-6],[334,100,-20,-8]].forEach(function(p){s+='<path class=d d="M'+p[0]+','+p[1]+'l'+p[2]+','+p[3]+'"/>'+C(p[0],p[1],7)});
+return F(360,140,"Solid: particles in a fixed pattern, vibrating in place. Liquid: close together but able to move past each other. Gas: far apart, moving fast in random directions.",s)})();
+D["3.1"]=F(380,170,"A wave. Wavelength is the distance from one crest to the next. Amplitude is the height from the middle line to a crest. Wave speed v = f × λ.",
+'<path class=d d="M50,85H350"/><path class=b d="M50,85Q87,15 125,85T200,85T275,85T350,85"/><path class=a d="M87,85V50"/><text x=82 y=72 text-anchor=end>amplitude</text><path class=a d="M87,30H237M87,25V35M237,25V35"/><text x=162 y=22 text-anchor=middle>wavelength λ</text><text x=87 y=44 text-anchor=middle>crest</text>');
+D["3.2"]=F(360,190,"Reflection: angle i equals angle r. Refraction: light bends towards the normal when it enters a denser material such as glass. Angles are measured from the normal, the dashed line.",
+'<text x=20 y=14>Reflection</text><path class=a d="M20,110H160"/><path class=d d="M90,25V110"/><path class=b d="M40,30L90,110L140,30"/><text x=70 y=74>i</text><text x=104 y=74>r</text><text x=204 y=14>Refraction</text><path class=a d="M200,100H340"/><path class=d d="M270,25V175"/><path class=b d="M220,20L270,100L295,180"/><text x=206 y=92>air</text><text x=206 y=116>glass</text><text x=256 y=58>i</text><text x=287 y=140>r</text>');
+D["3.3"]=(function(){var n=[["Radio",""],["Micro-","wave"],["Infra-","red"],["Visible",""],["Ultra-","violet"],["X-ray",""],["Gamma",""]],s="";
+n.forEach(function(t,i){var x=5+i*50;s+='<rect class=w x='+x+' y=12 width=50 height=46 style="fill:var(--blue);fill-opacity:'+(0.1+i*0.07).toFixed(2)+'"/><text x='+(x+25)+' y='+(t[1]?32:38)+' text-anchor=middle>'+t[0]+'</text>'+(t[1]?'<text x='+(x+25)+' y=46 text-anchor=middle>'+t[1]+'</text>':'')});
+s+='<path class=a d="M10,74H350m-6,-4l6,4l-6,4"/><text x=8 y=92>longer wavelength</text><text x=352 y=92 text-anchor=end>higher frequency</text>';
+return F(360,100,"The electromagnetic spectrum, from radio waves (lowest frequency) to gamma rays (highest frequency). All travel at the same speed in a vacuum.",s)})();
+D["4.3"]=F(380,200,"Series circuit: one path, so the same current everywhere. Parallel circuit: the current splits between branches, and each branch has the same p.d.",
+'<path class=a d="M20,85V40H60M80,40H120M140,40H170V150H20V95"/>'+cell(20,85)+lamp(70,40)+lamp(130,40)+'<text x=20 y=178>Series: one path,</text><text x=20 y=194>same current</text><path class=a d="M210,85V30H340V80M270,30V80M270,100V150M340,100V150H210V95"/>'+cell(210,85)+lamp(270,90)+lamp(340,90)+C(270,30,3,"k")+C(270,150,3,"k")+'<text x=210 y=178>Parallel: branches,</text><text x=210 y=194>current splits</text>');
+D["4.5"]=(function(){var s='<text x=170 y=22 text-anchor=middle>soft-iron core</text><rect class=w x=100 y=30 width=140 height=110/><rect class=w x=135 y=65 width=70 height=40/><path class=b d="';
+for(var y=60;y<=110;y+=10)s+='M91,'+y+'H144M196,'+y+'H249';
+s+='"/><text x=6 y=84>Primary coil</text><text x=6 y=99>Np turns</text><text x=252 y=84>Secondary coil</text><text x=252 y=99>Ns turns</text><text x=6 y=170>input: Vp</text><text x=334 y=170 text-anchor=end>output: Vs</text>';
+return F(340,190,"A transformer: two coils on a soft-iron core. Vp ÷ Vs = Np ÷ Ns. More turns on the secondary coil makes a step-up transformer.",s)})();
+D["5.2"]=F(360,170,"Alpha is stopped by paper. Beta passes through paper but is stopped by a few mm of aluminium. Gamma passes through both and is only reduced by thick lead.",
+'<path class=b d="M40,50H138M40,90H198M40,130H258"/><path class=d d="M286,130H345"/>'+C(34,50,4,"k")+C(34,90,4,"k")+C(34,130,4,"k")+'<rect class=m x=139 y=28 width=3 height=124/><rect class=m x=199 y=28 width=10 height=124/><rect class=m x=259 y=28 width=26 height=124/><text x=8 y=56 style="font-size:16px;font-weight:700">α</text><text x=8 y=96 style="font-size:16px;font-weight:700">β</text><text x=8 y=136 style="font-size:16px;font-weight:700">γ</text><text x=141 y=20 text-anchor=middle>paper</text><text x=204 y=20 text-anchor=middle>aluminium</text><text x=272 y=20 text-anchor=middle>lead</text>');
+function dg(t){return D[t.split(" ")[0]]||""}
+var tier="S";
+var T={
+"1 Motion, forces, energy":[
+["1.1 Physical quantities and measurement techniques",["Use rulers for length and measuring cylinders for volume. Use clocks and digital timers for time.","Measure many swings of a pendulum and divide by the number of swings to get an accurate period. Do the same for small distances.","S:Scalars have size only: distance, speed, time, mass, energy, temperature. Vectors have size and direction: force, weight, velocity, acceleration, momentum, electric and gravitational field strength.","S:Find the resultant of two vectors at right angles (forces or velocities) by calculation or scale drawing."]],
+["1.2 Motion",["Speed v = s ÷ t (distance ÷ time). Average speed = total distance ÷ total time. Velocity is speed in a given direction.","Distance–time graph: the gradient is the speed. Flat line = at rest. Straight slope = constant speed. Steepening curve = accelerating.","Speed–time graph: flat = constant speed, upward slope = accelerating, downward slope = decelerating. The area under the graph is the distance travelled.","Free fall near the Earth’s surface: g is approximately 9.8 m/s².","S:Acceleration a = Δv ÷ Δt. It is the gradient of a speed–time graph. Deceleration is negative acceleration.","S:Falling with air or liquid resistance: drag grows with speed until it equals the weight. The object then falls at terminal velocity."]],
+["1.3 Mass and weight",["Mass (kg) is the quantity of matter in an object. Weight (N) is the gravitational force on an object that has mass.","Gravitational field strength g = W ÷ m (N/kg). It is equivalent to the acceleration of free fall. So W = m × g.","Masses (and weights) can be compared using a balance.","S:Weight is the effect of a gravitational field on a mass."]],
+["1.4 Density",["Density ρ = m ÷ V, in g/cm³ or kg/m³.","Liquid: find mass and volume with a balance and a measuring cylinder. Regular solid: find volume from its dimensions. Irregular solid that sinks: find volume by displacement of water.","An object floats if its density is less than the density of the liquid.","S:A liquid floats on another liquid (that does not mix) if it is less dense."]],
+["1.5 Forces",["Forces can change the size and shape of an object. A load–extension graph of an elastic solid is straight at first.","Resultant of forces on one line: add if in the same direction, subtract if opposite. With no resultant force an object stays at rest or keeps moving in a straight line at constant speed.","A resultant force changes the velocity of an object, either its speed or its direction.","Friction between solid surfaces impedes motion and produces heating. Drag (friction) acts on objects moving through liquids and gases.","Moment = force × perpendicular distance from the pivot. Principle of moments: clockwise moments = anticlockwise moments when balanced, as in a beam with one force each side. With no resultant force and no resultant moment, an object is in equilibrium.","Centre of gravity: the point where the weight of an object seems to act. Find it for an irregular lamina by hanging it from different points with a plumb line. A low centre of gravity and wide base make an object more stable.","S:Spring constant k = F ÷ x. The limit of proportionality is where the load–extension graph stops being straight.","S:F = m × a, with force and acceleration in the same direction.","S:Circular motion needs a force perpendicular to the motion. More force means more speed (or a smaller radius). More mass needs more force.","S:Principle of moments for more than one force on each side of the pivot."]],
+["1.6 Momentum",["S:Momentum p = m × v. Impulse = F × Δt = Δ(mv).","S:Conservation of momentum (one dimension): total momentum before a collision or explosion equals the total after.","S:Resultant force = change in momentum per unit time: F = Δp ÷ Δt."]],
+["1.7 Energy, work and power",["Energy stores: kinetic, gravitational potential, chemical, elastic (strain), nuclear, electrostatic, internal (thermal).","Energy is transferred by forces (mechanical work), electrical currents (electrical work), heating, and by electromagnetic, sound and other waves. Energy is conserved.","Work done = energy transferred: W = F × d = ΔE. Power P = W ÷ t = ΔE ÷ t.","Energy resources: fossil fuels, biofuels, water (waves, tides, hydroelectric dams), geothermal, nuclear fuel, solar cells, solar panels, wind. Compare them for renewability, availability, reliability, scale and environmental impact. Efficiency is how much of the energy transferred is useful.","S:Kinetic energy Ek = ½ m v². Change in gravitational potential energy ΔEp = m g Δh.","S:Efficiency (%) = useful energy output ÷ total energy input × 100. The same works with power. Use Sankey diagrams for multi-stage transfers.","S:Radiation from the Sun is the main source for all energy resources except geothermal, nuclear and tidal. The Sun’s energy comes from nuclear fusion. Research continues on fusion power."]],
+["1.8 Pressure",["Pressure p = F ÷ A, in Pa (N/m²). The same force on a smaller area gives a larger pressure, for example a knife edge or a narrow heel.","Pressure beneath the surface of a liquid increases with depth and with the density of the liquid.","S:Change in pressure beneath a liquid surface: Δp = ρ g Δh."]]],
+"2 Thermal physics":[
+["2.1 Kinetic particle model of matter",["Solid: particles close together in a regular pattern, vibrating in place. Fixed shape and volume. Liquid: close together but able to move past each other. Fixed volume, takes the shape of the container. Gas: far apart, moving fast and randomly. Fills any container.","Changes of state: melting, freezing (solidification), boiling and evaporation (liquid to gas), condensation (gas to liquid).","A higher temperature means faster particles. Absolute zero is −273 °C, where particles have least kinetic energy. T (in K) = θ (in °C) + 273.","Gas pressure is caused by particles colliding with a surface. At constant volume, a higher temperature gives a higher pressure. At constant temperature, a smaller volume gives a higher pressure.","Brownian motion: the random motion of microscopic particles in a suspension is caused by random collisions with the particles of the gas or liquid. It is evidence for the particle model.","S:Forces between particles, the distances between them and their motion affect the properties of solids, liquids and gases.","S:For a fixed mass of gas at constant temperature, pV = constant. A p against 1/V graph is a straight line through the origin."]],
+["2.2 Thermal properties and temperature",["Solids, liquids and gases expand when heated. Expansion has everyday uses and consequences.","A rise in temperature increases the internal energy of an object.","Melting and boiling need energy input without a change in temperature. Water melts at 0 °C and boils at 100 °C at standard atmospheric pressure.","Evaporation: more energetic particles escape from the surface of a liquid. This cools the liquid.","S:Gases expand the most and solids the least. Explain this using particle motion and arrangement.","S:A temperature rise means a higher average kinetic energy of the particles. Specific heat capacity c = ΔE ÷ (m × Δθ). Be able to describe an experiment to find c for a solid and a liquid.","S:Boiling happens throughout the liquid at one temperature. Evaporation happens at the surface at any temperature, and is faster with a higher temperature, a larger surface area and moving air."]],
+["2.3 Transfer of thermal energy",["Conduction: compare good conductors and insulators by experiment. Metals are good conductors.","Convection happens in liquids and gases. Warmer fluid is less dense and rises, cooler fluid sinks.","Thermal radiation is infrared and every object emits it. It needs no medium. Black, dull surfaces emit and absorb best. White, shiny surfaces reflect best.","Everyday examples: heating kitchen pans, heating a room by convection.","S:Conduction in solids is by lattice vibrations and, in metals, also by free (delocalised) electrons. Gases and most liquids conduct badly because their particles are far apart.","S:An object at constant temperature emits energy at the same rate as it receives it. The rate of emission rises with surface temperature and area. Earth’s temperature depends on the balance between incoming and outgoing radiation.","S:Complex examples where more than one method matters: a fire burning wood or coal, a car radiator."]]],
+"3 Waves":[
+["3.1 General properties of waves",["Waves transfer energy without transferring matter. Know wavefront, wavelength, frequency, crest (peak), trough, amplitude and wave speed.","Wave speed v = f × λ.","Transverse: vibration at right angles to the direction of travel (electromagnetic waves, water waves, seismic S-waves). Longitudinal: vibration parallel to the direction of travel (sound, seismic P-waves).","Waves can be reflected at a plane surface, refracted because their speed changes, and diffracted through a narrow gap. A ripple tank shows reflection, refraction (change in depth), diffraction at a gap and at an edge.","S:Diffraction through a gap is greatest when the gap is about the same size as the wavelength. Longer wavelengths diffract more at an edge."]],
+["3.2 Light",["Reflection: angle of incidence = angle of reflection, both measured from the normal. A plane mirror image is the same size, as far behind the mirror as the object is in front, and virtual.","Refraction: light bends at a boundary because its speed changes. Total internal reflection happens when the angle of incidence inside the denser material is greater than the critical angle.","Thin lenses: a converging lens brings a parallel beam to the principal focus. A diverging lens spreads it out. Draw ray diagrams for a real image. Describe images as enlarged, same size or diminished, upright or inverted, real or virtual.","Dispersion: a glass prism splits white light into seven colours: red, orange, yellow, green, blue, indigo, violet. Red has the lowest frequency and longest wavelength.","S:Refractive index n = sin i ÷ sin r. It is the ratio of the speeds of the wave in the two regions. Also n = 1 ÷ sin c.","S:Optical fibres are used in telecommunications. Draw ray diagrams for a virtual image. A single lens can be a magnifying glass. Lenses correct long and short sight. Light of one frequency is monochromatic."]],
+["3.3 Electromagnetic spectrum",["From low to high frequency: radio, microwave, infrared, visible light, ultraviolet, X-rays, gamma rays. Wavelength is in the reverse order. All travel at the same high speed in a vacuum.","Uses: radio waves (radio, TV, astronomy, RFID), microwaves (satellite TV, mobile phones, ovens), infrared (grills, remote controls, intruder alarms, thermal imaging, optical fibres), visible light (vision, photography, lighting), ultraviolet (security marking, detecting fake notes, sterilising water), X-rays (medical scans, security scanners), gamma rays (sterilising food and equipment, detecting and treating cancer).","Harm: microwaves heat body cells, infrared causes skin burns, ultraviolet damages surface cells and eyes (skin cancer), X-rays and gamma rays damage cells or cause mutations.","Communication with artificial satellites is mainly by microwaves, using low-orbit or geostationary satellites.","S:The speed of electromagnetic waves in a vacuum is 3.0 × 10⁸ m/s, and about the same in air.","S:Mobile phones and wireless internet use microwaves. Bluetooth uses radio waves. Optical fibres use visible light or infrared. Digital signals allow faster data rates and can be regenerated accurately over long distances. Know analogue versus digital signals."]],
+["3.4 Sound",["Sound is produced by vibrating sources and is a longitudinal wave. It needs a medium. Humans hear about 20 Hz to 20 000 Hz. The speed of sound in air is about 330 to 350 m/s.","Speed of sound: measure a distance and the time for the sound (or an echo) to travel it.","Larger amplitude means louder sound. Higher frequency means higher pitch. An echo is a reflected sound wave. Ultrasound has a frequency above 20 kHz.","S:Sound travels by compressions and rarefactions. It is generally fastest in solids, then liquids, then gases.","S:Uses of ultrasound: non-destructive testing, scanning soft tissue, sonar (depth = ½ × speed × time)."]]],
+"4 Electricity, magnetism":[
+["4.1 Simple phenomena of magnetism",["Like poles repel and unlike poles attract. Magnets attract magnetic materials. Know induced magnetism and the difference between magnetised and unmagnetised.","Temporary magnets are soft iron. Permanent magnets are steel.","A magnetic field is a region where a magnetic pole feels a force. Field lines go from N to S outside a bar magnet. The field direction at a point is the direction of the force on a N pole. Plot them with a compass or iron filings.","Know uses of permanent magnets and electromagnets.","S:Magnetic forces come from interactions between magnetic fields. Closer field lines mean a stronger field."]],
+["4.2 Electrical quantities",["Charges are positive or negative. Like charges repel, unlike attract. Charging solids by friction transfers only electrons. Conductors contain free electrons, insulators do not.","Current is the flow of charge, measured with an ammeter. In metals free electrons carry it. Direct current (d.c.) flows one way. Alternating current (a.c.) keeps reversing.","E.m.f. is the electrical work done by a source moving unit charge round a complete circuit. P.d. is the work done by unit charge passing through a component. Both are in volts, measured with a voltmeter.","Resistance R = V ÷ I. A longer wire has more resistance, a thicker wire has less. Find resistance with a voltmeter and ammeter.","Electrical power P = I × V. Electrical energy E = I × V × t. Cost = kWh × price per kWh.","S:Charge is in coulombs. Current I = Q ÷ t. Conventional current flows from positive to negative, electron flow is from negative to positive.","S:E.m.f. E = W ÷ Q and p.d. V = W ÷ Q. An electric field is a region where a charge feels a force. Its direction is that of the force on a positive charge.","S:I–V graphs: resistor (straight line through origin), filament lamp (curves, resistance rises as it heats), diode (current one way only). R is directly proportional to length and inversely proportional to cross-sectional area."]],
+["4.3 Electric circuits",["Know the symbols and behaviour of cells, batteries, switches, fixed and variable resistors, NTC thermistors, LDRs, lamps, motors, bells, ammeters, voltmeters, fuses, relays, transformers and potential dividers.","Series: the same current at every point. E.m.f.s of cells in series add. Resistances in series add.","Parallel: the current from the source is larger than the current in each branch. The combined resistance of two resistors in parallel is less than either alone. Lamps are connected in parallel in lighting circuits so each works independently.","For a constant current, the p.d. across a conductor increases as its resistance increases.","S:Diodes and LEDs in circuits. Current into a junction = current out. P.d.s across series components add up. P.d. is the same across each parallel branch. Combined resistance of two in parallel: 1 ÷ R = 1 ÷ R₁ + 1 ÷ R₂.","S:A variable potential divider changes the output p.d. For two resistors: R₁ ÷ R₂ = V₁ ÷ V₂."]],
+["4.4 Electrical safety",["Hazards: damaged insulation, overheating cables, damp conditions, overloading plugs and sockets.","Mains has a live, a neutral and an earth wire. A switch must be in the live wire so the appliance is safe when switched off.","A fuse melts, or a trip switch opens, when the current is too high. Choose a fuse rating just above the normal current.","The outer casing of an appliance must be non-conducting (double-insulated) or earthed. For a double-insulated appliance, the fuse protects the circuit and cable."]],
+["4.5 Electromagnetic effects",["Induction: a conductor moving across a magnetic field, or a changing field linking a conductor, induces an e.m.f. It is larger with faster motion, a stronger field or more turns.","A simple a.c. generator is a rotating coil or magnet, using slip rings and brushes where needed.","Magnetic effect of a current: the field round a straight wire is a set of circles, and a solenoid has a field like a bar magnet. Used in relays and loudspeakers.","A wire carrying current in a magnetic field feels a force. It reverses if the current or the field is reversed. A coil in a field turns, and the turning effect is larger with more turns, more current or a stronger field (d.c. motor).","Transformer: soft-iron core, primary and secondary coils, step-up and step-down. Vp ÷ Vs = Np ÷ Ns. High-voltage transmission reduces energy loss in cables.","S:The induced e.m.f. opposes the change causing it. Know the relative directions of force, field and current (Fleming’s left-hand rule is the usual memory aid). Force on beams of charged particles in a magnetic field.","S:A.c. generator graphs: e.m.f. against time, linked to the position of the coil. A d.c. motor uses a split-ring commutator and brushes.","S:A transformer works by a changing field in the core. For 100% efficiency Ip Vp = Is Vs. P = I²R shows why cable losses are smaller at higher voltage.","S:Field strength around wires and solenoids varies with current. Reversing the current reverses the field direction."]]],
+"5 Nuclear physics":[
+["5.1 The nuclear model of the atom",["An atom has a positively charged nucleus with negatively charged electrons in orbit. Atoms form positive ions by losing electrons and negative ions by gaining them.","The nucleus is made of protons and neutrons. Relative charges: proton +1, neutron 0, electron −1.","Proton number Z, nucleon number A. Number of neutrons = A − Z. Use nuclide notation. Isotopes are atoms of one element with different numbers of neutrons.","S:Alpha scattering by thin metal foil: most particles go straight through (very small nucleus, mostly empty space), some are deflected (nucleus is positive), a few bounce back (nucleus has most of the mass).","S:Fission is the splitting of a nucleus and fusion is the joining of nuclei, both with energy release. Proton number gives the relative charge of a nucleus. Nucleon number gives its relative mass."]],
+["5.2 Radioactivity",["Background radiation comes from radon gas, rocks and buildings, food and drink, and cosmic rays. Ionising radiation is measured with a detector and counter. Count rate is in counts/s or counts/min.","Emission from a nucleus is spontaneous and random in direction. Alpha: strongly ionising, least penetrating (stopped by paper). Beta: less ionising, stopped by a few mm of aluminium. Gamma: weakly ionising, most penetrating (thick lead needed).","In alpha or beta decay the nucleus changes to a different element.","Half-life: the time for half the nuclei of an isotope in a sample to decay. Use it in simple calculations with tables or decay curves.","Ionising radiation can cause cell death, mutations and cancer. Radioactive materials must be moved, used and stored safely.","S:Corrected count rate = measured count rate − background count rate.","S:Alpha, beta and gamma in electric and magnetic fields (gamma is not deflected). Ionising effect depends on kinetic energy and charge.","S:A nucleus may be radioactive because it has too many neutrons or is too heavy. In beta decay a neutron becomes a proton and an electron. Write decay equations in nuclide notation.","S:The type of radiation and the half-life decide the isotope used for smoke alarms, irradiating food, sterilising equipment, thickness control, and diagnosing and treating cancer.","S:Safety: reduce exposure time, increase distance from the source, and use shielding."]]],
+"6 Space physics":[
+["6.1 The Earth and the Solar System",["The Earth spins on its tilted axis once in about 24 hours, giving day and night and the apparent daily motion of the Sun. It orbits the Sun once in about 365 days, giving the seasons. The Moon orbits the Earth in about a month, giving the cycle of phases.","The Solar System has one star (the Sun), eight planets (in order: Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus, Neptune), minor planets (dwarf planets such as Pluto, asteroids in the asteroid belt), moons, comets and other small bodies.","The four inner planets are small and rocky. The four outer planets are large and gaseous. The accretion model explains this using gravity, the many elements in interstellar clouds, and a rotating cloud forming an accretion disc.","Gravitational field strength at a planet’s surface depends on its mass. Around a planet it decreases with distance. The Sun has most of the mass, so the planets orbit it. The Sun’s gravitational attraction is the force that keeps them in orbit.","Light travel time = distance ÷ speed of light.","S:Average orbital speed v = 2πr ÷ T. Orbits are ellipses with the Sun not at the centre, except when almost circular. A planet moves faster when closer to the Sun (conservation of energy). Orbital speeds fall with distance from the Sun.","S:Interpret planetary data: orbital distance, orbital duration, density, surface temperature and surface gravitational field strength."]],
+["6.2 Stars and the Universe",["The Sun is a medium-sized star made mostly of hydrogen and helium. It radiates mostly infrared, visible and ultraviolet.","Galaxies are made of many billions of stars. The Sun is in the Milky Way. Other stars are much further away than the Sun. Distances are measured in light-years: the distance light travels in a year in a vacuum. The Milky Way is about 100 000 light-years across, and the Universe has many billions of galaxies.","Redshift: light from receding stars and galaxies has a longer observed wavelength. Light from distant galaxies is redshifted. This is evidence that the Universe is expanding and supports the Big Bang theory.","S:Stars are powered by nuclear reactions. In stable stars, hydrogen fuses into helium. One light-year = 9.5 × 10¹⁵ m.","S:Life cycle of a star: cloud of gas and dust, protostar (collapses and heats up), stable star (gravity balanced by outward force from the hot centre), hydrogen runs out. Most stars become red giants, then a planetary nebula with a white dwarf. More massive stars become red supergiants, explode as supernovae and leave a neutron star or black hole. The nebula may form new stars with planets.","S:Cosmic microwave background radiation (CMBR) was produced shortly after the Universe formed and has been stretched into the microwave region. Galaxy speed comes from redshift. Distance comes from the brightness of a supernova.","S:Hubble constant H₀ = v ÷ d, currently about 2.2 × 10⁻¹⁸ per second. 1 ÷ H₀ estimates the age of the Universe, evidence that all matter was once at a single point."]]]};
+var cur="1 Motion, forces, energy";
+function isS(x){return x.slice(0,2)==="S:"}
+function li(x){return isS(x)?"<li><span class=tag>Supplement</span>"+x.slice(2)+"</li>":"<li>"+x+"</li>"}
+function showNotes(){
+var t=$("tabs");t.innerHTML="";
+Object.keys(T).forEach(function(f){var b=document.createElement("button");b.className="tab";b.setAttribute("role","tab");b.setAttribute("aria-selected",f===cur);b.textContent=f;b.onclick=function(){cur=f;showNotes()};t.appendChild(b)});
+var h="";T[cur].forEach(function(tp){var it=tp[1].filter(function(x){return tier==="S"||!isS(x)});
+if(!it.length)it=["This section is Supplement only. Choose Extended at the top to read it."];
+h+="<details><summary>"+tp[0]+"</summary><ul>"+it.map(li).join("")+"</ul>"+dg(tp[0])+"</details>"});
+$("topics").innerHTML=h}
+
+var EQ=["v = s ÷ t","average speed = total distance ÷ total time","g = W ÷ m (so W = m g)","ρ = m ÷ V","p = F ÷ A","moment = F × perpendicular distance","W = F d = ΔE","P = W ÷ t = ΔE ÷ t","T (K) = θ (°C) + 273","v = f λ","angle i = angle r","R = V ÷ I","P = I V","E = I V t","Vp ÷ Vs = Np ÷ Ns",
+"S:a = Δv ÷ Δt","S:F = m a","S:k = F ÷ x","S:p = m v","S:impulse = F Δt = Δ(mv)","S:F = Δp ÷ Δt","S:Ek = ½ m v²","S:ΔEp = m g Δh","S:efficiency = useful output ÷ total input × 100%","S:Δp = ρ g Δh","S:pV = constant","S:c = ΔE ÷ (m Δθ)","S:n = sin i ÷ sin r","S:n = 1 ÷ sin c","S:I = Q ÷ t","S:E = W ÷ Q and V = W ÷ Q","S:R₁ ÷ R₂ = V₁ ÷ V₂","S:Ip Vp = Is Vs","S:P = I²R","S:v = 2πr ÷ T","S:H₀ = v ÷ d"];
+function showEq(){$("eqlist").innerHTML=EQ.filter(function(x){return tier==="S"||!isS(x)}).map(function(e){return "<li>"+(isS(e)?"<span class=tag>Supplement</span>"+e.slice(2):e)+"</li>"}).join("")}
+
+var Q=[
+[1,"C","A car travels 150 m in 10 s. What is its average speed?",["1500 m/s","15 m/s","140 m/s","0.07 m/s"],1],
+[1,"C","Which force acts between two surfaces in contact and impedes motion?",["Weight","Friction","Magnetic force","Upthrust"],1],
+[1,"S","What does the gradient of a speed–time graph show?",["Distance","Speed","Acceleration","Force"],2],
+[1,"S","A 2 kg mass accelerates at 3 m/s². What is the resultant force?",["6 N","1.5 N","5 N","0.67 N"],0],
+[1,"S","What is the kinetic energy of a 4 kg object moving at 5 m/s?",["20 J","50 J","100 J","10 J"],1],
+[2,"C","What causes the pressure of a gas in a closed container?",["Particles hitting the walls","Particles attracting each other","The weight of the particles","Particles expanding"],0],
+[2,"C","Which type of heat transfer can happen in a vacuum?",["Conduction","Convection","Radiation","Evaporation"],2],
+[2,"S","Why are metals good conductors of heat?",["They have free electrons","They are shiny","They are dense","They expand easily"],0],
+[3,"C","A wave has frequency 50 Hz and wavelength 6 m. What is its speed?",["8.3 m/s","56 m/s","300 m/s","0.12 m/s"],2],
+[3,"C","Which part of the electromagnetic spectrum has the highest frequency?",["Radio waves","X-rays","Gamma rays","Ultraviolet"],2],
+[3,"C","What type of wave is sound?",["Transverse","Longitudinal","Electromagnetic","Stationary"],1],
+[4,"C","A 12 V battery drives 3 A through a resistor. What is its resistance?",["36 Ω","9 Ω","4 Ω","0.25 Ω"],2],
+[4,"S","In a parallel circuit, what is the same across every branch?",["Current","Potential difference","Resistance","Power"],1],
+[4,"C","A transformer has 100 primary turns and 400 secondary turns. The primary voltage is 10 V. What is the secondary voltage?",["2.5 V","40 V","410 V","4 V"],1],
+[4,"C","In which wire of a mains circuit should the switch or fuse be fitted?",["Earth","Neutral","Live","Any wire"],2],
+[5,"C","Which radiation is stopped by a sheet of paper?",["Alpha","Beta","Gamma","All of them"],0],
+[5,"C","A source has a half-life of 4 days. What fraction is left after 12 days?",["1/2","1/3","1/6","1/8"],3],
+[6,"C","About how long does the Earth take to orbit the Sun?",["24 hours","About 27 days","About 365 days","About 100 days"],2],
+[6,"S","What process produces the energy of a stable star like the Sun?",["Nuclear fission","Hydrogen fusing into helium","Burning","Radioactive decay"],1],
+[6,"C","What does the redshift of light from distant galaxies show?",["They are moving towards us","They are moving away from us","They are getting cooler","Light is slowing down"],1]];
+var qs=Q,qi=0,sc=0,done=false;
+var sel=$("qt");sel.innerHTML="<option value=0>All topics</option>"+Object.keys(T).map(function(k,n){return "<option value="+(n+1)+">"+k+"</option>"}).join("");
+function pickQs(){var n=+sel.value;qs=Q.filter(function(q){return (!n||q[0]===n)&&(tier==="S"||q[1]==="C")});qi=0;sc=0;showQ()}
+sel.onchange=pickQs;
+function showQ(){
+var b=$("qbox");
+if(!qs.length){b.textContent="No questions in this topic for your level yet.";return}
+if(qi>=qs.length){var m=sc===qs.length?"Perfect score.":sc>=qs.length*0.7?"Good. Review the ones you missed.":"Keep going. Read the notes again, then retry.";
+b.innerHTML="<div class=q>You scored "+sc+" out of "+qs.length+"</div><p>"+m+"</p><button class=go id=again>Try again</button>";
+$("again").onclick=function(){qi=0;sc=0;showQ()};return}
+var q=qs[qi];done=false;
+b.innerHTML="<div class=meta>Question "+(qi+1)+" of "+qs.length+(q[1]==="S"?" · Supplement":"")+"</div><div class=q>"+q[2]+"</div><div id=os></div><div class=fb id=fb></div><button class=go id=nx style=display:none>"+(qi===qs.length-1?"See score":"Next question")+"</button>";
+q[3].forEach(function(t,k){var o=document.createElement("button");o.className="opt";o.textContent=t;o.onclick=function(){pick(k,o)};$("os").appendChild(o)});
+$("nx").onclick=function(){qi++;showQ()}}
+function pick(k,el){
+if(done)return;done=true;var q=qs[qi],os=$("os").children;
+if(k===q[4]){sc++;el.className="opt ok";$("fb").textContent="Correct."}
+else{el.className="opt no";os[q[4]].className="opt ok";$("fb").textContent="Not quite. The answer is: "+q[3][q[4]]+"."}
+$("nx").style.display="inline-block"}
+var P=[
+["S","Motion","A journey in three stages","A car accelerates from rest at 2.5 m/s² for 8.0 s, then travels at constant speed for 20 s, then brakes uniformly to rest in 5.0 s. Find (a) the maximum speed, (b) the total distance travelled, (c) the average speed for the whole journey.",["(a) v = a × t = 2.5 × 8.0 = 20 m/s.","(b) Use the area under the speed–time graph. Speeding up: ½ × 8.0 × 20 = 80 m. Constant speed: 20 × 20 = 400 m. Braking: ½ × 5.0 × 20 = 50 m. Total = 530 m.","(c) Total time = 8.0 + 20 + 5.0 = 33 s. Average speed = 530 ÷ 33 = 16 m/s.","Common mistake: averaging 0 and 20 m/s to get 10 m/s. The car spends most of the time at 20 m/s."]],
+["S","Forces","Resultant force and constant speed","A 1200 kg car has an engine force of 3600 N. Drag is 1200 N at low speed. (a) Find the resultant force and the acceleration. (b) Find the speed after 6.0 s from rest, if the drag stays at 1200 N. (c) At high speed the drag grows to 3600 N. Describe the motion and explain it.",["(a) Resultant force = 3600 − 1200 = 2400 N. a = F ÷ m = 2400 ÷ 1200 = 2.0 m/s².","(b) v = a × t = 2.0 × 6.0 = 12 m/s.","(c) The resultant force is 3600 − 3600 = 0, so the acceleration is zero. The car carries on at constant speed in a straight line.","Common mistake: saying the car stops. No resultant force means constant velocity, not zero velocity."]],
+["S","Forces","Balancing a plank","A uniform plank is 2.0 m long and weighs 40 N. It is balanced on a pivot 0.60 m from its left end by hanging a weight W from the left end. Find (a) W and (b) the force from the pivot.",["The weight of a uniform plank acts at its centre, 1.0 m from the left end. That is 1.0 − 0.60 = 0.40 m to the right of the pivot.","(a) Clockwise moment = 40 × 0.40 = 16 N m. Anticlockwise moment = W × 0.60. For balance, W × 0.60 = 16, so W = 27 N (26.7 N).","(b) With no resultant force, the upward force equals the total downward force: 40 + 26.7 = 67 N.","Common mistake: forgetting that the plank’s own weight has a moment when the pivot is not at its centre."]],
+["S","Momentum","A sticky collision","A 0.50 kg trolley moving at 1.2 m/s hits a stationary 0.30 kg trolley. They stick together. (a) Find their speed after the collision. (b) Find the kinetic energy lost. (c) Where does this energy go?",["(a) Momentum before = 0.50 × 1.2 = 0.60 kg m/s. Momentum after is the same, with total mass 0.80 kg. v = 0.60 ÷ 0.80 = 0.75 m/s.","(b) Ek before = ½ × 0.50 × 1.2² = 0.36 J. Ek after = ½ × 0.80 × 0.75² = 0.225 J. Energy lost = 0.36 − 0.225 = 0.135 J (about 0.14 J).","(c) It is transferred to thermal energy and sound. Total energy is conserved, but kinetic energy is not.","Common mistake: using conservation of kinetic energy. In a sticking collision only momentum is conserved."]],
+["S","Energy","Efficiency of a lifting motor","An electric motor takes 800 W of electrical power. It lifts a 20 kg load through 12 m in 6.0 s. (a) Find the useful work done. (b) Find the useful power output. (c) Find the efficiency. (d) What happens to the wasted energy?",["(a) Gain in gravitational potential energy = m × g × Δh = 20 × 9.8 × 12 = 2352 J.","(b) Useful power = 2352 ÷ 6.0 = 392 W.","(c) Efficiency = useful power out ÷ total power in × 100 = 392 ÷ 800 × 100 = 49%.","(d) The rest is wasted as thermal energy and sound, from friction and from heating in the motor."]],
+["S","Pressure","Pressure on a diver","A diver is 25 m below the surface of sea water of density 1030 kg/m³. (a) Find the increase in pressure compared with the surface. (b) Find the force of the water on a viewing window of area 0.020 m².",["(a) Δp = ρ × g × Δh = 1030 × 9.8 × 25 = 252 350 Pa, about 2.5 × 10⁵ Pa.","(b) F = p × A = 252 350 × 0.020 = 5047 N, about 5.0 × 10³ N.","Check: the units work. kg/m³ × N/kg × m = N/m² = Pa."]],
+["S","Thermal physics","Heating water in a kettle","A 2.0 kW kettle heats 0.50 kg of water from 20 °C to 100 °C. The specific heat capacity of water is 4200 J/(kg °C). (a) Find the energy needed. (b) Find the time if all the energy goes into the water. (c) The kettle is only 80% efficient. Find the real time.",["(a) E = m × c × Δθ = 0.50 × 4200 × 80 = 168 000 J.","(b) t = E ÷ P = 168 000 ÷ 2000 = 84 s.","(c) Energy needed from the supply = 168 000 ÷ 0.80 = 210 000 J. t = 210 000 ÷ 2000 = 105 s.","Common mistake: using Δθ = 100 instead of 80."]],
+["S","Light","Glass and total internal reflection","Light passes from air into glass. The angle of incidence is 50° and the angle of refraction is 30°. (a) Find the refractive index of the glass. (b) Find the critical angle. (c) A ray inside the glass hits the glass–air surface at 45°. What happens?",["(a) n = sin i ÷ sin r = sin 50° ÷ sin 30° = 0.766 ÷ 0.500 = 1.53.","(b) sin c = 1 ÷ n = 1 ÷ 1.53 = 0.653, so c = 41° (40.7°).","(c) 45° is greater than the critical angle, so the ray is totally internally reflected. None of the light leaves the glass.","Common mistake: measuring the angles from the surface. Always measure from the normal."]],
+["C","Waves","Frequency, wavelength and an echo","A sound wave has frequency 440 Hz and travels at 340 m/s in air. (a) Find its wavelength. (b) A short pulse of sound is reflected from a cliff and the echo returns after 1.6 s. How far away is the cliff?",["(a) λ = v ÷ f = 340 ÷ 440 = 0.77 m.","(b) The sound travels to the cliff and back, so the total distance = 340 × 1.6 = 544 m. The cliff is half of that: 544 ÷ 2 = 272 m, about 270 m.","Common mistake: forgetting to halve the distance."]],
+["S","Electricity","Resistors in parallel","A 12 V battery is connected across a 6.0 Ω resistor and a 12 Ω resistor in parallel. Find (a) the combined resistance, (b) the total current, (c) the current in each resistor, (d) the total power, (e) the energy transferred in 5.0 minutes.",["(a) 1 ÷ R = 1 ÷ 6.0 + 1 ÷ 12 = 3 ÷ 12, so R = 4.0 Ω. This is less than the smallest resistor, as it should be.","(b) I = V ÷ R = 12 ÷ 4.0 = 3.0 A.","(c) 12 ÷ 6.0 = 2.0 A and 12 ÷ 12 = 1.0 A. They add up to 3.0 A.","(d) P = I × V = 3.0 × 12 = 36 W.","(e) E = P × t = 36 × 300 = 10 800 J. Remember to change minutes to seconds."]],
+["C","Electricity","Running an electric heater","An electric heater is rated 2.5 kW on a 230 V supply. Electricity costs 1.50 pula per kWh (a made-up price for practice). (a) Find the energy used in 4.0 hours, in kWh. (b) Find the cost. (c) Find the current in the heater. (d) Which fuse is suitable: 3 A, 5 A or 13 A?",["(a) E = P × t = 2.5 kW × 4.0 h = 10 kWh.","(b) Cost = 10 × 1.50 = 15.00 pula.","(c) I = P ÷ V = 2500 ÷ 230 = 10.9 A.","(d) The fuse rating should be just above the normal current, so 13 A. A 3 A or 5 A fuse would melt straight away."]],
+["S","Electromagnetism","An ideal transformer","An ideal transformer has 1200 turns on its primary coil, connected to a 230 V supply. The secondary coil supplies 9.0 V at 2.0 A. Find (a) the number of turns on the secondary coil, (b) the power output, (c) the primary current. (d) Explain why power is sent across the country at high voltage.",["(a) Vp ÷ Vs = Np ÷ Ns, so Ns = Np × Vs ÷ Vp = 1200 × 9.0 ÷ 230 = 47 turns.","(b) P = I × V = 2.0 × 9.0 = 18 W.","(c) For an ideal transformer, power in = power out. Ip = 18 ÷ 230 = 0.078 A.","(d) For the same power, a higher voltage means a smaller current. The energy lost in the cables is P = I²R, so a smaller current wastes much less energy."]],
+["S","Radioactivity","Half-life from count rates","A radioactive source gives a measured count rate of 340 counts/min. The background count rate is 40 counts/min. After 6.0 hours the measured count rate is 190 counts/min. (a) Find the corrected count rate at the start. (b) Find the half-life. (c) Predict the measured count rate after 18 hours.",["(a) Corrected count rate = 340 − 40 = 300 counts/min.","(b) After 6.0 h the corrected rate is 190 − 40 = 150 counts/min, which is half of 300. The half-life is 6.0 hours.","(c) 18 hours is 3 half-lives. The corrected rate goes 300, 150, 75, 37.5 counts/min. Add the background back: 37.5 + 40 = 77.5 counts/min, about 78.","Common mistake: halving the measured count rate instead of the corrected one."]],
+["S","Space physics","The speed of the Earth","The Earth orbits the Sun at an average distance of 1.5 × 10¹¹ m. One orbit takes 365 days. (a) Find the orbit time in seconds. (b) Find the average orbital speed. (c) Light travels at 3.0 × 10⁸ m/s. How long does light from the Sun take to reach the Earth?",["(a) T = 365 × 24 × 3600 = 3.15 × 10⁷ s.","(b) v = 2πr ÷ T = 2 × π × 1.5 × 10¹¹ ÷ 3.15 × 10⁷ = 3.0 × 10⁴ m/s (about 30 km/s).","(c) t = d ÷ v = 1.5 × 10¹¹ ÷ 3.0 × 10⁸ = 500 s, which is about 8.3 minutes.","Check: the circumference 2πr is the distance travelled in one orbit."]],
+["C","Density","Density and floating","A metal block measures 5.0 cm × 4.0 cm × 2.5 cm and has a mass of 405 g. (a) Find its density. (b) Would it float in a liquid of density 11 g/cm³? (c) Describe how to find the density of an irregular stone that sinks.",["(a) Volume = 5.0 × 4.0 × 2.5 = 50 cm³. Density = m ÷ V = 405 ÷ 50 = 8.1 g/cm³.","(b) An object floats if its density is less than the liquid’s. 8.1 g/cm³ is less than 11 g/cm³, so it floats.","(c) Find the mass of the stone with a balance. Put water in a measuring cylinder and note the volume. Lower the stone in and note the new volume. The difference is the volume of the stone. Then density = mass ÷ volume."]]];
+function showHard(){var h="",n=0;P.forEach(function(p){if(tier==="C"&&p[0]==="S")return;n++;h+="<details><summary>Problem "+n+": "+p[2]+" <span class=meta>("+p[1]+")</span> "+(p[0]==="S"?"<span class=tag>Supplement</span>":"")+"</summary><p>"+p[3]+"</p><details class=sol><summary>Show the worked solution</summary><ul>"+p[4].map(function(x){return "<li>"+x+"</li>"}).join("")+"</ul></details></details>"});$("hardlist").innerHTML=h}
+function setTier(t){tier=t;$("tC").setAttribute("aria-pressed",t==="C");$("tS").setAttribute("aria-pressed",t==="S");showNotes();showEq();showHard();pickQs()}
+$("tC").onclick=function(){setTier("C")};$("tS").onclick=function(){setTier("S")};
+setTier("S");
+
+var SYS0="You are a friendly physics tutor for students taking Cambridge IGCSE Physics 0625 (2026 to 2028 syllabus), aged 14 to 16. Answer in plain text in under 180 words. For calculations, give the equation, the substitution and the answer with units. Do not use markdown tables or headings. If the question is not about physics or this course, say you can only help with IGCSE physics. If you are unsure, say so and suggest checking the syllabus or a teacher. Never invent past paper questions or mark schemes.";
+var hist=[],busy=false;
+function bub(cls,t){var d=document.createElement("div");d.className="b "+cls;d.textContent=t;$("log").appendChild(d);d.scrollIntoView({block:"nearest"});return d}
+async function send(txt){
+txt=(txt||"").trim();if(!txt||busy)return;
+busy=true;$("send").disabled=true;$("ta").value="";
+bub("me",txt);var out=bub("ai","Thinking…");
+hist.push({role:"user",content:txt});
+try{
+var s=window.claude&&await claude.use("sample");
+var m=hist.slice(-5).map(function(x){return {role:x.role,content:x.content}});
+var tx;
+if(s){
+m[0].content=SYS0+(tier==="C"?" The student takes the Core course only. Keep to Core content. If the answer needs Supplement (Extended only) content, say so briefly first.":" The student takes the Extended course (Core and Supplement).")+"\n\nStudent: "+m[0].content;
+var r=await s(m,{cache:false,onText:function(e){out.textContent=e.text}});tx=r.text;
+}else if(TUTOR_URL){
+var res=await fetch(TUTOR_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({tier:tier,messages:m})});
+if(res.status===429)throw {code:"rate_limited"};
+if(!res.ok)throw {};
+tx=(await res.json()).text;
+}else{hist.pop();out.textContent="The tutor isn’t switched on for this page yet.";return}
+out.textContent=tx;hist.push({role:"assistant",content:tx});
+}catch(e){hist.pop();var c=e&&e.code;out.textContent=c==="rate_limited"?"Too many questions at once. Wait a minute and try again.":c==="not_granted"?"The tutor needs your permission to run. Tap Ask again and allow it.":"Something went wrong. Please try again."}
+finally{busy=false;$("send").disabled=false}}
+$("send").onclick=function(){send($("ta").value)};
+["Explain the difference between mass and weight","How do I read acceleration from a speed–time graph?","How does a transformer work?","What is half-life? Give a worked example"].forEach(function(t){var c=document.createElement("button");c.className="chip";c.textContent=t;c.onclick=function(){send(t)};$("chips").appendChild(c)});
+
+/* ---- Welcome screen and login ----
+   To switch login on, paste your Firebase web app settings between the quotes below.
+   Leave apiKey empty and the site opens without a login. */
+var FIREBASE_CONFIG={apiKey:"",authDomain:"",projectId:"",appId:""};
+var FB="https://www.gstatic.com/firebasejs/10.12.2/";
+var authOn=!!FIREBASE_CONFIG.apiKey,auth=null,user=null,mode="in",authFail=false,wEmail="";
+function mainEl(){return document.querySelector("main")}
+function openWelcome(){$("welcome").hidden=false;mainEl().hidden=true;window.scrollTo(0,0)}
+function closeWelcome(){$("welcome").hidden=true;mainEl().hidden=false;window.scrollTo(0,0)}
+function drawAcct(){var a=$("acct");a.hidden=!user;if(user){a.innerHTML="Signed in as <b></b> · <button class=linkb id=lo>Log out</button>";a.querySelector("b").textContent=user.email;$("lo").onclick=function(){auth.signOut()}}}
+function wmsg(t,ok){var m=$("wmsg");if(!m)return;m.textContent=t||"";m.className="wmsg"+(ok?" ok":"")}
+function AE(e){var c=e&&e.code;
+if(c==="auth/invalid-email")return "That email address does not look right.";
+if(c==="auth/email-already-in-use")return "There is already an account with that email. Try logging in.";
+if(c==="auth/weak-password")return "Choose a password with at least 6 characters.";
+if(c==="auth/invalid-credential"||c==="auth/wrong-password"||c==="auth/user-not-found"||c==="auth/invalid-login-credentials")return "Wrong email or password.";
+if(c==="auth/too-many-requests")return "Too many attempts. Wait a few minutes and try again.";
+if(c==="auth/network-request-failed")return "No internet connection. Check it and try again.";
+if(c==="auth/operation-not-allowed")return "Email sign-in is not switched on yet.";
+if(c==="auth/unauthorized-domain")return "This website address is not approved for login yet.";
+return "Something went wrong. Please try again."}
+function drawWelcome(){var b=$("wbody");
+if(!authOn){b.innerHTML="<button class=go id=wgo>Start studying</button>";$("wgo").onclick=closeWelcome;return}
+if(authFail){b.innerHTML="<p class=wmsg>We could not load the sign-in service. Check your internet connection and try again.</p><button class=go id=wgo>Try again</button>";$("wgo").onclick=function(){location.reload()};return}
+if(!auth){b.innerHTML="<p class=meta>Loading…</p>";return}
+if(user){b.innerHTML="<p>Welcome back, <b></b>.</p><button class=go id=wgo>Continue</button><p><button class=linkb id=wlo>Log out</button></p>";b.querySelector("b").textContent=user.email;$("wgo").onclick=closeWelcome;$("wlo").onclick=function(){auth.signOut()};return}
+var up=mode==="up";
+b.innerHTML="<div class=wmode><button class=tab id=wmi aria-pressed="+(!up)+">Log in</button><button class=tab id=wmu aria-pressed="+up+">Create account</button></div>"
++"<form class=wf id=wform novalidate><label for=wem>Email</label><input id=wem type=email autocomplete=email inputmode=email autocapitalize=none>"
++"<label for=wpw>Password</label><input id=wpw type=password autocomplete="+(up?"new-password":"current-password")+">"
++"<label class=wshow><input type=checkbox id=wsh> Show password</label>"
++"<div class=wmsg id=wmsg aria-live=polite></div>"
++"<button class=go id=wgo type=submit>"+(up?"Create my account":"Log in")+"</button></form>"
++(up?"<p class=meta>Use at least 6 characters for your password.</p>":"<p><button class=linkb id=wfg>Forgot password?</button></p>");
+$("wem").value=wEmail;
+$("wmi").onclick=function(){wEmail=$("wem").value;mode="in";drawWelcome()};
+$("wmu").onclick=function(){wEmail=$("wem").value;mode="up";drawWelcome()};
+$("wsh").onchange=function(){$("wpw").type=this.checked?"text":"password"};
+$("wform").onsubmit=function(ev){ev.preventDefault();var em=$("wem").value.trim(),pw=$("wpw").value;wEmail=em;
+if(!em||!pw){wmsg("Enter your email and your password.");return}
+$("wgo").disabled=true;wmsg("Please wait…",1);
+(up?auth.createUserWithEmailAndPassword(em,pw):auth.signInWithEmailAndPassword(em,pw)).then(function(){closeWelcome()}).catch(function(e){$("wgo").disabled=false;wmsg(AE(e))})};
+if($("wfg"))$("wfg").onclick=function(){var em=$("wem").value.trim();wEmail=em;if(!em){wmsg("Type your email above first.");return}
+auth.sendPasswordResetEmail(em).then(function(){wmsg("If an account exists for that email, we have sent a link to reset the password.",1)}).catch(function(e){wmsg(AE(e))})}}
+function loadScript(u){return new Promise(function(res,rej){var s=document.createElement("script");s.src=u;s.onload=res;s.onerror=rej;document.head.appendChild(s)})}
+openWelcome();drawWelcome();
+if(authOn){loadScript(FB+"firebase-app-compat.js").then(function(){return loadScript(FB+"firebase-auth-compat.js")}).then(function(){
+firebase.initializeApp(FIREBASE_CONFIG);auth=firebase.auth();
+auth.onAuthStateChanged(function(u){user=u;if(!u&&$("welcome").hidden)openWelcome();drawWelcome();drawAcct()})}).catch(function(){authFail=true;drawWelcome()})}
+</script>
+</body>
+</html>
