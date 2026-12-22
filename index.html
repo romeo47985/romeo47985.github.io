@@ -50,7 +50,7 @@ details li{margin:6px 0}
 .go:disabled{opacity:.5}
 .meta{color:var(--mute);font-size:15px}
 select{padding:9px;border:2px solid var(--ink);background:var(--bg);border-radius:4px;max-width:100%}
-.wa{display:inline-block;padding:14px 20px;background:#1f8f4e;color:#fff;border-radius:4px;font-weight:700;text-decoration:none;margin-top:6px}
+.wa{display:inline-block;padding:14px 20px;background:var(--ink);color:var(--bg);border-radius:4px;font-weight:700;text-decoration:none;margin-top:6px}
 .tutor{border-left:8px solid var(--blue);padding:4px 0 4px 16px}
 .log{max-height:60vh;overflow-y:auto;margin:6px 0}
 .b{padding:10px 14px;margin:8px 0;border-radius:4px;white-space:pre-wrap;overflow-wrap:anywhere}
@@ -82,14 +82,38 @@ textarea{width:100%;min-height:76px;padding:10px;border:2px solid var(--ink);bor
 .sol{margin:8px 0 14px;border-left:4px solid var(--blue);padding-left:12px;border-bottom:0}
 .sol summary{font:700 16px system-ui,sans-serif;padding:8px 0}
 #hardlist>details>p{margin:0 0 10px}
+#welcome{position:fixed;inset:0;z-index:50;overflow:auto;background:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:28px 28px;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+.wcard{min-height:100%;max-width:460px;margin:0 auto;padding:44px 22px 20px;display:flex;flex-direction:column;justify-content:center}
+.wcard h1{font-size:clamp(30px,9vw,42px)}
+.wsub{color:var(--mute);margin:12px 0 24px;max-width:38ch}
+.wmode{display:flex;gap:8px;margin-bottom:14px}
+.wmode .tab{flex:1}
+.wf label{margin-top:12px}
+.wf input[type=email],.wf input[type=password],.wf input[type=text]{width:100%;padding:12px;border:2px solid var(--ink);border-radius:4px;background:var(--bg);color:var(--ink);font:inherit;margin-top:4px}
+.wf .go{width:100%;margin-top:14px}
+.wshow{display:flex;gap:8px;align-items:center;font-weight:400;margin-top:10px}
+.wmsg{min-height:1.5em;margin:10px 0 0;color:var(--bad)}
+.wmsg.ok{color:var(--ok)}
+.linkb{background:none;border:0;padding:8px 0;color:var(--blue-d);text-decoration:underline;font:inherit}
+.credit{margin:30px 0 0;font-size:12px;color:var(--mute);text-align:center}
+.acct{margin:14px 0 0}
 footer{margin-top:44px;color:var(--mute);font-size:14px}
 :focus-visible{outline:3px solid var(--blue-d);outline-offset:2px}
 </style>
 </head>
 <body>
+<div id="welcome" role="dialog" aria-modal="true" aria-labelledby="wt">
+<div class="wcard">
+<h1 id="wt">Welcome to the IGCSE Physics Study Hub</h1>
+<p class="wsub">Notes, diagrams, quizzes and hard exam problems for Cambridge IGCSE Physics.</p>
+<div id="wbody"></div>
+<p class="credit">@Romeo47985</p>
+</div>
+</div>
 <div class="stripe"></div>
 <main>
 <header>
+<p class="meta acct" id="acct" hidden></p>
 <h1>IGCSE Physics Study Hub</h1>
 <p class="sub">Revision notes, equations, quizzes and an AI tutor for Cambridge IGCSE Physics (0625). Free to use on your phone.</p>
 <div class="seg" role="group" aria-label="Course level"><b>I am studying:</b><button class="tab" id="tC" aria-pressed="false">Core</button><button class="tab" id="tS" aria-pressed="true">Extended (Core + Supplement)</button></div>
@@ -163,17 +187,18 @@ footer{margin-top:44px;color:var(--mute);font-size:14px}
 <div class="tutor">
 <h2>Need help in a lesson?</h2>
 <p class="lead">IGCSE physics tutoring, online or in person in Gaborone. Your first lesson is free.</p>
-<a class="wa" id="wa" href="#tutor">Message me on WhatsApp</a>
+<a class="wa" id="wa" href="#tutor">Email me to book a lesson</a>
+<p class="meta">Or write to <b>r59386588@gmail.com</b></p>
 </div>
 </section>
 
 <footer>Written from the Cambridge IGCSE Physics 0625 syllabus for 2026, 2027 and 2028 (version 2, December 2025). These are short revision notes, not the full syllabus, so always check the official document. Not produced or endorsed by Cambridge.</footer>
 </main>
 <script>
-var WA="26778605953";
+var EMAIL="r59386588@gmail.com";
 var TUTOR_URL="";
 function $(x){return document.getElementById(x)}
-$("wa").href="https://wa.me/"+WA+"?text="+encodeURIComponent("Hi, I would like to book a physics lesson.");
+$("wa").href="mailto:"+EMAIL+"?subject="+encodeURIComponent("Physics lesson")+"&body="+encodeURIComponent("Hi, I would like to book a physics lesson.");
 var iEl=$("i"),rEl=$("r");
 function ohm(){var a=+iEl.value,b=+rEl.value;$("io").textContent=a;$("ro").textContent=b;$("iv").textContent=a;$("rv").textContent=b;$("v").textContent=a*b;$("vb").style.width=(a*b/200*100)+"%"}
 iEl.oninput=rEl.oninput=ohm;ohm();
@@ -210,7 +235,8 @@ s+='"/><text x=6 y=84>Primary coil</text><text x=6 y=99>Np turns</text><text x=2
 return F(340,190,"A transformer: two coils on a soft-iron core. Vp ÷ Vs = Np ÷ Ns. More turns on the secondary coil makes a step-up transformer.",s)})();
 D["5.2"]=F(360,170,"Alpha is stopped by paper. Beta passes through paper but is stopped by a few mm of aluminium. Gamma passes through both and is only reduced by thick lead.",
 '<path class=b d="M40,50H138M40,90H198M40,130H258"/><path class=d d="M286,130H345"/>'+C(34,50,4,"k")+C(34,90,4,"k")+C(34,130,4,"k")+'<rect class=m x=139 y=28 width=3 height=124/><rect class=m x=199 y=28 width=10 height=124/><rect class=m x=259 y=28 width=26 height=124/><text x=8 y=56 style="font-size:16px;font-weight:700">α</text><text x=8 y=96 style="font-size:16px;font-weight:700">β</text><text x=8 y=136 style="font-size:16px;font-weight:700">γ</text><text x=141 y=20 text-anchor=middle>paper</text><text x=204 y=20 text-anchor=middle>aluminium</text><text x=272 y=20 text-anchor=middle>lead</text>');
-function dg(t){return D[t.split(" ")[0]]||""}var tier="S";
+function dg(t){return D[t.split(" ")[0]]||""}
+var tier="S";
 var T={
 "1 Motion, forces, energy":[
 ["1.1 Physical quantities and measurement techniques",["Use rulers for length and measuring cylinders for volume. Use clocks and digital timers for time.","Measure many swings of a pendulum and divide by the number of swings to get an accurate period. Do the same for small distances.","S:Scalars have size only: distance, speed, time, mass, energy, temperature. Vectors have size and direction: force, weight, velocity, acceleration, momentum, electric and gravitational field strength.","S:Find the resultant of two vectors at right angles (forces or velocities) by calculation or scale drawing."]],
@@ -296,7 +322,8 @@ function pick(k,el){
 if(done)return;done=true;var q=qs[qi],os=$("os").children;
 if(k===q[4]){sc++;el.className="opt ok";$("fb").textContent="Correct."}
 else{el.className="opt no";os[q[4]].className="opt ok";$("fb").textContent="Not quite. The answer is: "+q[3][q[4]]+"."}
-$("nx").style.display="inline-block"}var P=[
+$("nx").style.display="inline-block"}
+var P=[
 ["S","Motion","A journey in three stages","A car accelerates from rest at 2.5 m/s² for 8.0 s, then travels at constant speed for 20 s, then brakes uniformly to rest in 5.0 s. Find (a) the maximum speed, (b) the total distance travelled, (c) the average speed for the whole journey.",["(a) v = a × t = 2.5 × 8.0 = 20 m/s.","(b) Use the area under the speed–time graph. Speeding up: ½ × 8.0 × 20 = 80 m. Constant speed: 20 × 20 = 400 m. Braking: ½ × 5.0 × 20 = 50 m. Total = 530 m.","(c) Total time = 8.0 + 20 + 5.0 = 33 s. Average speed = 530 ÷ 33 = 16 m/s.","Common mistake: averaging 0 and 20 m/s to get 10 m/s. The car spends most of the time at 20 m/s."]],
 ["S","Forces","Resultant force and constant speed","A 1200 kg car has an engine force of 3600 N. Drag is 1200 N at low speed. (a) Find the resultant force and the acceleration. (b) Find the speed after 6.0 s from rest, if the drag stays at 1200 N. (c) At high speed the drag grows to 3600 N. Describe the motion and explain it.",["(a) Resultant force = 3600 − 1200 = 2400 N. a = F ÷ m = 2400 ÷ 1200 = 2.0 m/s².","(b) v = a × t = 2.0 × 6.0 = 12 m/s.","(c) The resultant force is 3600 − 3600 = 0, so the acceleration is zero. The car carries on at constant speed in a straight line.","Common mistake: saying the car stops. No resultant force means constant velocity, not zero velocity."]],
 ["S","Forces","Balancing a plank","A uniform plank is 2.0 m long and weighs 40 N. It is balanced on a pivot 0.60 m from its left end by hanging a weight W from the left end. Find (a) W and (b) the force from the pivot.",["The weight of a uniform plank acts at its centre, 1.0 m from the left end. That is 1.0 − 0.60 = 0.40 m to the right of the pivot.","(a) Clockwise moment = 40 × 0.40 = 16 N m. Anticlockwise moment = W × 0.60. For balance, W × 0.60 = 16, so W = 27 N (26.7 N).","(b) With no resultant force, the upward force equals the total downward force: 40 + 26.7 = 67 N.","Common mistake: forgetting that the plank’s own weight has a moment when the pivot is not at its centre."]],
@@ -343,6 +370,56 @@ out.textContent=tx;hist.push({role:"assistant",content:tx});
 finally{busy=false;$("send").disabled=false}}
 $("send").onclick=function(){send($("ta").value)};
 ["Explain the difference between mass and weight","How do I read acceleration from a speed–time graph?","How does a transformer work?","What is half-life? Give a worked example"].forEach(function(t){var c=document.createElement("button");c.className="chip";c.textContent=t;c.onclick=function(){send(t)};$("chips").appendChild(c)});
+
+/* ---- Welcome screen and login ----
+   To switch login on, paste your Firebase web app settings between the quotes below.
+   Leave apiKey empty and the site opens without a login. */
+var FIREBASE_CONFIG={apiKey:"",authDomain:"",projectId:"",appId:""};
+var FB="https://www.gstatic.com/firebasejs/10.12.2/";
+var authOn=!!FIREBASE_CONFIG.apiKey,auth=null,user=null,mode="in",authFail=false,wEmail="";
+function mainEl(){return document.querySelector("main")}
+function openWelcome(){$("welcome").hidden=false;mainEl().hidden=true;window.scrollTo(0,0)}
+function closeWelcome(){$("welcome").hidden=true;mainEl().hidden=false;window.scrollTo(0,0)}
+function drawAcct(){var a=$("acct");a.hidden=!user;if(user){a.innerHTML="Signed in as <b></b> · <button class=linkb id=lo>Log out</button>";a.querySelector("b").textContent=user.email;$("lo").onclick=function(){auth.signOut()}}}
+function wmsg(t,ok){var m=$("wmsg");if(!m)return;m.textContent=t||"";m.className="wmsg"+(ok?" ok":"")}
+function AE(e){var c=e&&e.code;
+if(c==="auth/invalid-email")return "That email address does not look right.";
+if(c==="auth/email-already-in-use")return "There is already an account with that email. Try logging in.";
+if(c==="auth/weak-password")return "Choose a password with at least 6 characters.";
+if(c==="auth/invalid-credential"||c==="auth/wrong-password"||c==="auth/user-not-found"||c==="auth/invalid-login-credentials")return "Wrong email or password.";
+if(c==="auth/too-many-requests")return "Too many attempts. Wait a few minutes and try again.";
+if(c==="auth/network-request-failed")return "No internet connection. Check it and try again.";
+if(c==="auth/operation-not-allowed")return "Email sign-in is not switched on yet.";
+if(c==="auth/unauthorized-domain")return "This website address is not approved for login yet.";
+return "Something went wrong. Please try again."}
+function drawWelcome(){var b=$("wbody");
+if(!authOn){b.innerHTML="<button class=go id=wgo>Start studying</button>";$("wgo").onclick=closeWelcome;return}
+if(authFail){b.innerHTML="<p class=wmsg>We could not load the sign-in service. Check your internet connection and try again.</p><button class=go id=wgo>Try again</button>";$("wgo").onclick=function(){location.reload()};return}
+if(!auth){b.innerHTML="<p class=meta>Loading…</p>";return}
+if(user){b.innerHTML="<p>Welcome back, <b></b>.</p><button class=go id=wgo>Continue</button><p><button class=linkb id=wlo>Log out</button></p>";b.querySelector("b").textContent=user.email;$("wgo").onclick=closeWelcome;$("wlo").onclick=function(){auth.signOut()};return}
+var up=mode==="up";
+b.innerHTML="<div class=wmode><button class=tab id=wmi aria-pressed="+(!up)+">Log in</button><button class=tab id=wmu aria-pressed="+up+">Create account</button></div>"
++"<form class=wf id=wform novalidate><label for=wem>Email</label><input id=wem type=email autocomplete=email inputmode=email autocapitalize=none>"
++"<label for=wpw>Password</label><input id=wpw type=password autocomplete="+(up?"new-password":"current-password")+">"
++"<label class=wshow><input type=checkbox id=wsh> Show password</label>"
++"<div class=wmsg id=wmsg aria-live=polite></div>"
++"<button class=go id=wgo type=submit>"+(up?"Create my account":"Log in")+"</button></form>"
++(up?"<p class=meta>Use at least 6 characters for your password.</p>":"<p><button class=linkb id=wfg>Forgot password?</button></p>");
+$("wem").value=wEmail;
+$("wmi").onclick=function(){wEmail=$("wem").value;mode="in";drawWelcome()};
+$("wmu").onclick=function(){wEmail=$("wem").value;mode="up";drawWelcome()};
+$("wsh").onchange=function(){$("wpw").type=this.checked?"text":"password"};
+$("wform").onsubmit=function(ev){ev.preventDefault();var em=$("wem").value.trim(),pw=$("wpw").value;wEmail=em;
+if(!em||!pw){wmsg("Enter your email and your password.");return}
+$("wgo").disabled=true;wmsg("Please wait…",1);
+(up?auth.createUserWithEmailAndPassword(em,pw):auth.signInWithEmailAndPassword(em,pw)).then(function(){closeWelcome()}).catch(function(e){$("wgo").disabled=false;wmsg(AE(e))})};
+if($("wfg"))$("wfg").onclick=function(){var em=$("wem").value.trim();wEmail=em;if(!em){wmsg("Type your email above first.");return}
+auth.sendPasswordResetEmail(em).then(function(){wmsg("If an account exists for that email, we have sent a link to reset the password.",1)}).catch(function(e){wmsg(AE(e))})}}
+function loadScript(u){return new Promise(function(res,rej){var s=document.createElement("script");s.src=u;s.onload=res;s.onerror=rej;document.head.appendChild(s)})}
+openWelcome();drawWelcome();
+if(authOn){loadScript(FB+"firebase-app-compat.js").then(function(){return loadScript(FB+"firebase-auth-compat.js")}).then(function(){
+firebase.initializeApp(FIREBASE_CONFIG);auth=firebase.auth();
+auth.onAuthStateChanged(function(u){user=u;if(!u&&$("welcome").hidden)openWelcome();drawWelcome();drawAcct()})}).catch(function(){authFail=true;drawWelcome()})}
 </script>
 </body>
 </html>
