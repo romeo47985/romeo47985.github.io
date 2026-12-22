@@ -97,6 +97,21 @@ textarea{width:100%;min-height:76px;padding:10px;border:2px solid var(--ink);bor
 .linkb{background:none;border:0;padding:8px 0;color:var(--blue-d);text-decoration:underline;font:inherit}
 .credit{margin:30px 0 0;font-size:12px;color:var(--mute);text-align:center}
 .acct{margin:14px 0 0}
+.dn{color:var(--ok);font-weight:700}
+.meta.bad{color:var(--bad)}
+#pquiz{margin:6px 0 10px;padding-left:20px}
+#pquiz li{margin:4px 0}
+.streak{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.streak .big{font:700 48px/1 Rockwell,Georgia,serif;color:var(--blue-d)}
+.dots{display:flex;gap:6px;margin:10px 0 4px;width:100%}
+.dots i{width:30px;height:30px;border:2px solid var(--ink);border-radius:4px;display:block;font:700 12px/26px system-ui,sans-serif;text-align:center;font-style:normal}
+.dots i.on{background:var(--blue)}
+.rank{list-style:none;padding:0;margin:10px 0}
+.rank li{display:grid;grid-template-columns:34px 1fr auto auto;gap:10px;padding:10px 6px;border-bottom:1px solid var(--line);align-items:center}
+.rank .me{background:var(--panel);font-weight:700}
+.rank .rn{font-family:Rockwell,Georgia,serif;font-size:18px}
+.rank .nm{overflow-wrap:anywhere}
+.rank .sk{color:var(--mute);font-size:14px}
 footer{margin-top:44px;color:var(--mute);font-size:14px}
 :focus-visible{outline:3px solid var(--blue-d);outline-offset:2px}
 </style>
@@ -129,6 +144,30 @@ footer{margin-top:44px;color:var(--mute);font-size:14px}
 <div class="bar" aria-hidden="true"><i id="vb"></i></div>
 <div class="meta">V = I × R. Double the current and the voltage doubles too.</div>
 </div>
+
+<section id="prog">
+<h2>My progress</h2>
+<p class="meta" id="pstat" aria-live="polite"></p>
+<div class="lab">
+<div class="streak"><span class="big" id="snum">0</span><span>day streak</span><span class="meta" id="sbest"></span></div>
+<div class="dots" id="sdots" aria-hidden="true"></div>
+<p class="meta" id="smsg"></p>
+<p class="meta" id="ppts"></p>
+<b id="phard"></b>
+<div class="bar" aria-hidden="true"><i id="pbar"></i></div>
+<p class="meta">Best quiz scores</p>
+<ul id="pquiz"></ul>
+<button class="linkb" id="preset">Reset my progress</button>
+</div>
+</section>
+
+<section id="board" hidden>
+<h2>Leaderboard</h2>
+<p class="lead">See who has made the most progress. You earn 10 points for each hard problem you solve, plus 1 point for each correct answer in your best quiz scores. Joining is optional.</p>
+<div class="lab wf" id="bjoin"></div>
+<div id="blist" aria-live="polite"></div>
+<button class="linkb" id="brefresh">Refresh the list</button>
+</section>
 
 <section id="notes">
 <h2>Revision notes</h2>
@@ -188,14 +227,14 @@ footer{margin-top:44px;color:var(--mute);font-size:14px}
 <h2>Need help in a lesson?</h2>
 <p class="lead">IGCSE physics tutoring, online or in person in Gaborone. Your first lesson is free.</p>
 <a class="wa" id="wa" href="#tutor">Email me to book a lesson</a>
-<p class="meta">Or write to <b>r59386588@gmail.com</b></p>
+<p class="meta">Or write to <b>r593865881@gmail.com</b></p>
 </div>
 </section>
 
 <footer>Written from the Cambridge IGCSE Physics 0625 syllabus for 2026, 2027 and 2028 (version 2, December 2025). These are short revision notes, not the full syllabus, so always check the official document. Not produced or endorsed by Cambridge.</footer>
 </main>
 <script>
-var EMAIL="r59386588@gmail.com";
+var EMAIL="r593865881@gmail.com";
 var TUTOR_URL="";
 function $(x){return document.getElementById(x)}
 $("wa").href="mailto:"+EMAIL+"?subject="+encodeURIComponent("Physics lesson")+"&body="+encodeURIComponent("Hi, I would like to book a physics lesson.");
@@ -273,7 +312,7 @@ function isS(x){return x.slice(0,2)==="S:"}
 function li(x){return isS(x)?"<li><span class=tag>Supplement</span>"+x.slice(2)+"</li>":"<li>"+x+"</li>"}
 function showNotes(){
 var t=$("tabs");t.innerHTML="";
-Object.keys(T).forEach(function(f){var b=document.createElement("button");b.className="tab";b.setAttribute("role","tab");b.setAttribute("aria-selected",f===cur);b.textContent=f;b.onclick=function(){cur=f;showNotes()};t.appendChild(b)});
+Object.keys(T).forEach(function(f){var b=document.createElement("button");b.className="tab";b.setAttribute("role","tab");b.setAttribute("aria-selected",f===cur);b.textContent=f;b.onclick=function(){cur=f;prog.tab=f;saveProg();showNotes()};t.appendChild(b)});
 var h="";T[cur].forEach(function(tp){var it=tp[1].filter(function(x){return tier==="S"||!isS(x)});
 if(!it.length)it=["This section is Supplement only. Choose Extended at the top to read it."];
 h+="<details><summary>"+tp[0]+"</summary><ul>"+it.map(li).join("")+"</ul>"+dg(tp[0])+"</details>"});
@@ -311,8 +350,8 @@ sel.onchange=pickQs;
 function showQ(){
 var b=$("qbox");
 if(!qs.length){b.textContent="No questions in this topic for your level yet.";return}
-if(qi>=qs.length){var m=sc===qs.length?"Perfect score.":sc>=qs.length*0.7?"Good. Review the ones you missed.":"Keep going. Read the notes again, then retry.";
-b.innerHTML="<div class=q>You scored "+sc+" out of "+qs.length+"</div><p>"+m+"</p><button class=go id=again>Try again</button>";
+if(qi>=qs.length){var o=recQ();var m=sc===qs.length?"Perfect score.":sc>=qs.length*0.7?"Good. Review the ones you missed.":"Keep going. Read the notes again, then retry.";
+b.innerHTML="<div class=q>You scored "+sc+" out of "+qs.length+"</div><p>"+m+"</p><p class=meta>Your best score here: "+o.s+" out of "+o.t+".</p><button class=go id=again>Try again</button>";
 $("again").onclick=function(){qi=0;sc=0;showQ()};return}
 var q=qs[qi];done=false;
 b.innerHTML="<div class=meta>Question "+(qi+1)+" of "+qs.length+(q[1]==="S"?" · Supplement":"")+"</div><div class=q>"+q[2]+"</div><div id=os></div><div class=fb id=fb></div><button class=go id=nx style=display:none>"+(qi===qs.length-1?"See score":"Next question")+"</button>";
@@ -322,7 +361,7 @@ function pick(k,el){
 if(done)return;done=true;var q=qs[qi],os=$("os").children;
 if(k===q[4]){sc++;el.className="opt ok";$("fb").textContent="Correct."}
 else{el.className="opt no";os[q[4]].className="opt ok";$("fb").textContent="Not quite. The answer is: "+q[3][q[4]]+"."}
-$("nx").style.display="inline-block"}
+touch();$("nx").style.display="inline-block"}
 var P=[
 ["S","Motion","A journey in three stages","A car accelerates from rest at 2.5 m/s² for 8.0 s, then travels at constant speed for 20 s, then brakes uniformly to rest in 5.0 s. Find (a) the maximum speed, (b) the total distance travelled, (c) the average speed for the whole journey.",["(a) v = a × t = 2.5 × 8.0 = 20 m/s.","(b) Use the area under the speed–time graph. Speeding up: ½ × 8.0 × 20 = 80 m. Constant speed: 20 × 20 = 400 m. Braking: ½ × 5.0 × 20 = 50 m. Total = 530 m.","(c) Total time = 8.0 + 20 + 5.0 = 33 s. Average speed = 530 ÷ 33 = 16 m/s.","Common mistake: averaging 0 and 20 m/s to get 10 m/s. The car spends most of the time at 20 m/s."]],
 ["S","Forces","Resultant force and constant speed","A 1200 kg car has an engine force of 3600 N. Drag is 1200 N at low speed. (a) Find the resultant force and the acceleration. (b) Find the speed after 6.0 s from rest, if the drag stays at 1200 N. (c) At high speed the drag grows to 3600 N. Describe the motion and explain it.",["(a) Resultant force = 3600 − 1200 = 2400 N. a = F ÷ m = 2400 ÷ 1200 = 2.0 m/s².","(b) v = a × t = 2.0 × 6.0 = 12 m/s.","(c) The resultant force is 3600 − 3600 = 0, so the acceleration is zero. The car carries on at constant speed in a straight line.","Common mistake: saying the car stops. No resultant force means constant velocity, not zero velocity."]],
@@ -339,9 +378,70 @@ var P=[
 ["S","Radioactivity","Half-life from count rates","A radioactive source gives a measured count rate of 340 counts/min. The background count rate is 40 counts/min. After 6.0 hours the measured count rate is 190 counts/min. (a) Find the corrected count rate at the start. (b) Find the half-life. (c) Predict the measured count rate after 18 hours.",["(a) Corrected count rate = 340 − 40 = 300 counts/min.","(b) After 6.0 h the corrected rate is 190 − 40 = 150 counts/min, which is half of 300. The half-life is 6.0 hours.","(c) 18 hours is 3 half-lives. The corrected rate goes 300, 150, 75, 37.5 counts/min. Add the background back: 37.5 + 40 = 77.5 counts/min, about 78.","Common mistake: halving the measured count rate instead of the corrected one."]],
 ["S","Space physics","The speed of the Earth","The Earth orbits the Sun at an average distance of 1.5 × 10¹¹ m. One orbit takes 365 days. (a) Find the orbit time in seconds. (b) Find the average orbital speed. (c) Light travels at 3.0 × 10⁸ m/s. How long does light from the Sun take to reach the Earth?",["(a) T = 365 × 24 × 3600 = 3.15 × 10⁷ s.","(b) v = 2πr ÷ T = 2 × π × 1.5 × 10¹¹ ÷ 3.15 × 10⁷ = 3.0 × 10⁴ m/s (about 30 km/s).","(c) t = d ÷ v = 1.5 × 10¹¹ ÷ 3.0 × 10⁸ = 500 s, which is about 8.3 minutes.","Check: the circumference 2πr is the distance travelled in one orbit."]],
 ["C","Density","Density and floating","A metal block measures 5.0 cm × 4.0 cm × 2.5 cm and has a mass of 405 g. (a) Find its density. (b) Would it float in a liquid of density 11 g/cm³? (c) Describe how to find the density of an irregular stone that sinks.",["(a) Volume = 5.0 × 4.0 × 2.5 = 50 cm³. Density = m ÷ V = 405 ÷ 50 = 8.1 g/cm³.","(b) An object floats if its density is less than the liquid’s. 8.1 g/cm³ is less than 11 g/cm³, so it floats.","(c) Find the mass of the stone with a balance. Put water in a measuring cylinder and note the volume. Lower the stone in and note the new volume. The difference is the volume of the stone. Then density = mass ÷ volume."]]];
-function showHard(){var h="",n=0;P.forEach(function(p){if(tier==="C"&&p[0]==="S")return;n++;h+="<details><summary>Problem "+n+": "+p[2]+" <span class=meta>("+p[1]+")</span> "+(p[0]==="S"?"<span class=tag>Supplement</span>":"")+"</summary><p>"+p[3]+"</p><details class=sol><summary>Show the worked solution</summary><ul>"+p[4].map(function(x){return "<li>"+x+"</li>"}).join("")+"</ul></details></details>"});$("hardlist").innerHTML=h}
-function setTier(t){tier=t;$("tC").setAttribute("aria-pressed",t==="C");$("tS").setAttribute("aria-pressed",t==="S");showNotes();showEq();showHard();pickQs()}
-$("tC").onclick=function(){setTier("C")};$("tS").onclick=function(){setTier("S")};
+function showHard(){var h="",n=0;P.forEach(function(p,i){if(tier==="C"&&p[0]==="S")return;n++;var dn=prog.hard.indexOf(p[2])>=0;h+="<details><summary><span class=dn>"+(dn?"✓ ":"")+"</span>Problem "+n+": "+p[2]+" <span class=meta>("+p[1]+")</span> "+(p[0]==="S"?"<span class=tag>Supplement</span>":"")+"</summary><p>"+p[3]+"</p><label class=wshow><input type=checkbox data-i="+i+(dn?" checked":"")+"> I have solved this one</label><details class=sol><summary>Show the worked solution</summary><ul>"+p[4].map(function(x){return "<li>"+x+"</li>"}).join("")+"</ul></details></details>"});$("hardlist").innerHTML=h}
+$("hardlist").addEventListener("change",function(e){var c=e.target;if(c.type!=="checkbox")return;var t=P[+c.dataset.i][2],k=prog.hard.indexOf(t);if(c.checked&&k<0)prog.hard.push(t);if(!c.checked&&k>=0)prog.hard.splice(k,1);c.closest("details").querySelector(".dn").textContent=c.checked?"✓ ":"";if(c.checked)touch();saveProg();showProg()});
+
+/* ---- Saved progress ---- */
+var prog={quiz:{},hard:[],tier:"S",tab:"",updated:0,streak:{cur:0,best:0,last:""},days:[],nick:""},ploaded=false,pst=null,db=null,rt=null;
+function normProg(d){d=d||{};var k=d.streak||{};return {quiz:(d.quiz&&typeof d.quiz==="object")?d.quiz:{},hard:Array.isArray(d.hard)?d.hard:[],tier:d.tier==="C"?"C":"S",tab:typeof d.tab==="string"?d.tab:"",updated:d.updated||0,streak:{cur:+k.cur||0,best:+k.best||0,last:typeof k.last==="string"?k.last:""},days:Array.isArray(d.days)?d.days.slice(-14):[],nick:typeof d.nick==="string"?d.nick:""}}
+function pstat(t,bad){var e=$("pstat");if(e){e.textContent=t;e.className="meta"+(bad?" bad":"")}}
+function PE(e){var c=e&&e.code;if(c==="permission-denied")return "Saving is not switched on yet. The database rules still need to be set up.";if(c==="unavailable")return "You are offline. Your progress will save when you reconnect.";return "Your progress could not be saved."}
+function saveProg(){if(!ploaded)return;prog.updated=Date.now();pstat("Saving…");clearTimeout(pst);pst=setTimeout(doSave,700)}
+function doSave(){
+if(authOn){if(!user||!db){pstat("Progress is not being saved. Log in first.",1);return}
+db.collection("progress").doc(user.uid).set(prog).then(function(){pstat("Saved to your account.");if(prog.nick)return setBoard()}).catch(function(e){pstat(PE(e),1)})}
+else{try{localStorage.setItem("physicsHubProgress",JSON.stringify(prog));pstat("Saved on this device. Turn on login to keep your progress on every device.")}catch(e){pstat("This browser would not let me save your progress.",1)}}}
+function loadProg(){
+ploaded=false;
+if(authOn){
+if(!user||!db){prog=normProg();ploaded=true;applyProg();pstat(user?"Your progress cannot be saved because the database could not load.":"",!!user);return}
+pstat("Loading your progress…");
+db.collection("progress").doc(user.uid).get().then(function(d){prog=normProg(d.exists?d.data():null);ploaded=true;applyProg();pstat(d.exists?"Your progress is loaded.":"New account. Your progress will save as you go.")}).catch(function(e){prog=normProg();ploaded=true;applyProg();pstat(PE(e),1)})}
+else{var d=null;try{d=JSON.parse(localStorage.getItem("physicsHubProgress"))}catch(e){}
+prog=normProg(d);ploaded=true;applyProg();pstat(d?"Your progress is loaded from this device.":"Your progress saves on this device as you go.")}}
+function applyProg(){if(prog.tab&&T[prog.tab])cur=prog.tab;setTier(prog.tier);drawBoard();loadBoard(1)}
+function recQ(){var k=tier+sel.value,o=prog.quiz[k]||{s:0,t:0,n:0};o.n++;if(!o.t||sc/qs.length>o.s/o.t){o.s=sc;o.t=qs.length}prog.quiz[k]=o;saveProg();showProg();return o}
+function showProg(){
+showStreak();$("ppts").textContent="Your points: "+calcPoints()+" (10 for each hard problem solved, plus 1 for each correct answer in your best quiz scores)";var bp=$("bpts");if(bp)bp.textContent=calcPoints();
+var vis=P.filter(function(p){return tier==="S"||p[0]==="C"}),dn=vis.filter(function(p){return prog.hard.indexOf(p[2])>=0}).length;
+$("pbar").style.width=(vis.length?dn/vis.length*100:0)+"%";
+$("phard").textContent=dn+" of "+vis.length+" hard problems solved";
+var h="";Object.keys(prog.quiz).sort().forEach(function(k){var o=prog.quiz[k],n=+k.slice(1),nm=n?Object.keys(T)[n-1]:"All topics";if(!nm||!o.t)return;h+="<li>"+(k[0]==="C"?"Core":"Extended")+" · "+nm+": best "+o.s+" out of "+o.t+" ("+Math.round(o.s/o.t*100)+"%), tried "+o.n+(o.n===1?" time":" times")+"</li>"});
+$("pquiz").innerHTML=h||"<li>No quiz scores yet. Take a quiz and your best score will appear here.</li>"}
+/* ---- Streak ---- */
+function ds(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function curStreak(){var s=prog.streak,y=new Date();y.setDate(y.getDate()-1);return (s.last===ds(new Date())||s.last===ds(y))?s.cur:0}
+function touch(){var t=ds(new Date()),s=prog.streak;if(s.last===t)return;var y=new Date();y.setDate(y.getDate()-1);s.cur=(s.last===ds(y))?s.cur+1:1;s.last=t;if(s.cur>s.best)s.best=s.cur;prog.days.push(t);if(prog.days.length>14)prog.days=prog.days.slice(-14);saveProg();showProg()}
+function showStreak(){var c=curStreak(),t=new Date(),h="";
+$("snum").textContent=c;$("sbest").textContent="Best: "+prog.streak.best+(prog.streak.best===1?" day":" days");
+for(var i=6;i>=0;i--){var d=new Date(t.getFullYear(),t.getMonth(),t.getDate()-i);h+="<i"+(prog.days.indexOf(ds(d))>=0?" class=on":"")+">"+"SMTWTFS".charAt(d.getDay())+"</i>"}
+$("sdots").innerHTML=h;
+$("smsg").textContent=c?(prog.streak.last===ds(t)?"You have studied today. Come back tomorrow to keep it going.":"Study today to keep your streak alive."):"Answer a quiz question or solve a problem to start a streak."}
+/* ---- Points and leaderboard ---- */
+function calcPoints(){var h=0,q=0;P.forEach(function(p){if(prog.hard.indexOf(p[2])>=0)h++});for(var n=1;n<=6;n++){var a=prog.quiz["S"+n],b=prog.quiz["C"+n];q+=Math.max(a?a.s:0,b?b.s:0)}return h*10+q}
+var lastB=0,bForce=0;
+function bmsg(t,ok){var m=$("bmsg");if(m){m.textContent=t||"";m.className="wmsg"+(ok?" ok":"")}}
+function BE(e){var c=e&&e.code;if(c==="permission-denied")return "The leaderboard is not switched on yet. The database rules need updating.";if(c==="unavailable")return "You are offline. Try again when you are connected.";return "Something went wrong with the leaderboard."}
+function drawBoard(){var j=$("bjoin");if(!authOn||!user){j.innerHTML="";return}
+if(prog.nick){j.innerHTML="<p>You are on the leaderboard as <b id=bnm></b>. Your points: <b id=bpts></b>.</p><label for=bnk>Change nickname</label><input id=bnk type=text maxlength=20 autocomplete=off><button class=go id=bsave>Save new nickname</button><button class=linkb id=bleave>Leave the leaderboard</button><div class=wmsg id=bmsg aria-live=polite></div>";
+$("bnm").textContent=prog.nick;$("bpts").textContent=calcPoints();$("bnk").value=prog.nick;
+$("bsave").onclick=function(){setNick($("bnk").value)};$("bleave").onclick=leaveBoard}
+else{j.innerHTML="<p>Join to see how you rank. Other students will see your nickname, points and streak, but never your email. Do not use your full name. Nicknames are not checked by anyone, so keep them kind.</p><label for=bnk>Nickname (3 to 20 characters)</label><input id=bnk type=text maxlength=20 autocomplete=off><button class=go id=bjoinb>Join the leaderboard</button><div class=wmsg id=bmsg aria-live=polite></div>";
+$("bjoinb").onclick=function(){setNick($("bnk").value)}}}
+function setNick(v){v=(v||"").trim();if(!/^[A-Za-z0-9 _.\-]{3,20}$/.test(v)){bmsg("Use 3 to 20 letters, numbers, spaces, dots, dashes or underscores.");return}
+prog.nick=v;bForce=1;saveProg();drawBoard();bmsg("Saving…",1)}
+function leaveBoard(){if(!db||!user)return;prog.nick="";saveProg();db.collection("board").doc(user.uid).delete().then(function(){drawBoard();loadBoard(1);bmsg("You have left the leaderboard.",1)}).catch(function(e){bmsg(BE(e))})}
+function setBoard(){return db.collection("board").doc(user.uid).set({name:prog.nick,points:calcPoints(),streak:curStreak(),updated:Date.now()}).then(function(){var f=bForce;bForce=0;loadBoard(f)}).catch(function(e){bmsg(BE(e))})}
+function loadBoard(force){var l=$("blist");if(!authOn||!user||!db)return;var now=Date.now();if(!force&&now-lastB<20000)return;lastB=now;
+db.collection("board").orderBy("points","desc").limit(20).get().then(function(q){l.textContent="";var ol=document.createElement("ol");ol.className="rank";var i=0;
+q.forEach(function(d){var x=d.data(),li=document.createElement("li");if(d.id===user.uid)li.className="me";i++;
+[["rn",String(i)],["nm",String(x.name||"").slice(0,20)],["pt",(+x.points||0)+" points"],["sk",(+x.streak||0)+" day"+((+x.streak||0)===1?"":"s")]].forEach(function(a){var s=document.createElement("span");s.className=a[0];s.textContent=a[1];li.appendChild(s)});ol.appendChild(li)});
+if(!i){l.textContent="Nobody has joined yet. Be the first.";return}l.appendChild(ol)}).catch(function(e){l.textContent=BE(e)})}
+$("brefresh").onclick=function(){loadBoard(1)};
+$("preset").onclick=function(){var b=this;if(b.dataset.s){clearTimeout(rt);b.dataset.s="";b.textContent="Reset my progress";prog=normProg();prog.tier=tier;prog.tab=cur;saveProg();showHard();showProg();return}
+b.dataset.s="1";b.textContent="Tap again to erase all my progress";rt=setTimeout(function(){b.dataset.s="";b.textContent="Reset my progress"},4000)}
+function setTier(t){tier=t;$("tC").setAttribute("aria-pressed",t==="C");$("tS").setAttribute("aria-pressed",t==="S");showNotes();showEq();showHard();showProg();pickQs()}
+$("tC").onclick=function(){prog.tier="C";saveProg();setTier("C")};$("tS").onclick=function(){prog.tier="S";saveProg();setTier("S")};
 setTier("S");
 
 var SYS0="You are a friendly physics tutor for students taking Cambridge IGCSE Physics 0625 (2026 to 2028 syllabus), aged 14 to 16. Answer in plain text in under 180 words. For calculations, give the equation, the substitution and the answer with units. Do not use markdown tables or headings. If the question is not about physics or this course, say you can only help with IGCSE physics. If you are unsure, say so and suggest checking the syllabus or a teacher. Never invent past paper questions or mark schemes.";
@@ -416,10 +516,12 @@ $("wgo").disabled=true;wmsg("Please wait…",1);
 if($("wfg"))$("wfg").onclick=function(){var em=$("wem").value.trim();wEmail=em;if(!em){wmsg("Type your email above first.");return}
 auth.sendPasswordResetEmail(em).then(function(){wmsg("If an account exists for that email, we have sent a link to reset the password.",1)}).catch(function(e){wmsg(AE(e))})}}
 function loadScript(u){return new Promise(function(res,rej){var s=document.createElement("script");s.src=u;s.onload=res;s.onerror=rej;document.head.appendChild(s)})}
-openWelcome();drawWelcome();
+$("board").hidden=!authOn;openWelcome();drawWelcome();
 if(authOn){loadScript(FB+"firebase-app-compat.js").then(function(){return loadScript(FB+"firebase-auth-compat.js")}).then(function(){
 firebase.initializeApp(FIREBASE_CONFIG);auth=firebase.auth();
-auth.onAuthStateChanged(function(u){user=u;if(!u&&$("welcome").hidden)openWelcome();drawWelcome();drawAcct()})}).catch(function(){authFail=true;drawWelcome()})}
+var dbReady=loadScript(FB+"firebase-firestore-compat.js").then(function(){db=firebase.firestore()}).catch(function(){db=null});
+auth.onAuthStateChanged(function(u){user=u;if(!u&&$("welcome").hidden)openWelcome();drawWelcome();drawAcct();dbReady.then(function(){if(u)loadProg();else{prog=normProg();ploaded=false;pstat("")}})})}).catch(function(){authFail=true;drawWelcome()})}
+else{loadProg()}
 </script>
 </body>
 </html>
