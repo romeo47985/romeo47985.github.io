@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>IGCSE Physics Study Hub</title>
-<meta name="claude:search" content="A free Cambridge IGCSE Physics (0625) revision website for students in Botswana. Read short notes for all six syllabus topics, key equations, diagrams, an exam practice section with worked hard problems, a quiz by topic, an interactive Ohm's law demo, and ask an AI physics tutor questions. Looks like a school exercise book with graph-paper grid.">
+<meta name="claude:search" content="A free Cambridge IGCSE Physics (0625) revision website for students in Botswana. Read short notes for all six syllabus topics, key equations, diagrams, an exam practice section with worked hard problems, a quiz by topic, and an interactive Ohm's law demo. Looks like a school exercise book with graph-paper grid.">
 <style>
 :root{--bg:#ffffff;--grid:#e3ecf5;--ink:#14213d;--mute:#4a5873;--blue:#75aadb;--blue-d:#1d5a96;--panel:#f1f6fb;--line:#c9d8e8;--ok:#1b7f4a;--bad:#b3261e;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -130,7 +130,7 @@ footer{margin-top:44px;color:var(--mute);font-size:14px}
 <header>
 <p class="meta acct" id="acct" hidden></p>
 <h1>IGCSE Physics Study Hub</h1>
-<p class="sub">Revision notes, equations, quizzes and an AI tutor for Cambridge IGCSE Physics (0625). Free to use on your phone.</p>
+<p class="sub">Revision notes, diagrams, quizzes and hard exam problems for Cambridge IGCSE Physics (0625). Free to use on your phone.</p>
 <div class="seg" role="group" aria-label="Course level"><b>I am studying:</b><button class="tab" id="tC" aria-pressed="false">Core</button><button class="tab" id="tS" aria-pressed="true">Extended (Core + Supplement)</button></div>
 </header>
 
@@ -234,7 +234,12 @@ footer{margin-top:44px;color:var(--mute);font-size:14px}
 <footer>Written from the Cambridge IGCSE Physics 0625 syllabus for 2026, 2027 and 2028 (version 2, December 2025). These are short revision notes, not the full syllabus, so always check the official document. Not produced or endorsed by Cambridge.</footer>
 </main>
 <script>
+window.addEventListener("error",function(e){var b=document.getElementById("wbody");if(b&&!b.innerHTML.trim()){var p=document.createElement("p");p.className="wmsg";p.textContent="The page has a code error: "+(e.message||"unknown")+(e.lineno?" (line "+e.lineno+")":"");b.appendChild(p)}});
+</script>
+<script>
 var EMAIL="r593865881@gmail.com";
+/* The AI tutor is hidden for now. Change false to true to show it again. */
+var TUTOR_VISIBLE=false;
 var TUTOR_URL="";
 function $(x){return document.getElementById(x)}
 $("wa").href="mailto:"+EMAIL+"?subject="+encodeURIComponent("Physics lesson")+"&body="+encodeURIComponent("Hi, I would like to book a physics lesson.");
@@ -474,7 +479,12 @@ $("send").onclick=function(){send($("ta").value)};
 /* ---- Welcome screen and login ----
    To switch login on, paste your Firebase web app settings between the quotes below.
    Leave apiKey empty and the site opens without a login. */
-var FIREBASE_CONFIG={AIzaSyDFYZw5V9NaMHz17_XJQnNJAl3vqGqDknA:"",physics-hub-c89d5.firebaseapp.com:"",physics-hub-c89d5:"",1:221618484437:web:0049daf7069f51a5685e5c:""};
+var FIREBASE_CONFIG={
+apiKey:"AIzaSyDFYZw5V9NaMHz17_XJQnNJAl3vqGqDknA",
+authDomain:"physics-hub-c89d5.firebaseapp.com",
+projectId:"physics-hub-c89d5",
+appId:"1:221618484437:web:0049daf7069f51a5685e5c"
+};
 var FB="https://www.gstatic.com/firebasejs/10.12.2/";
 var authOn=!!FIREBASE_CONFIG.apiKey,auth=null,user=null,mode="in",authFail=false,wEmail="";
 function mainEl(){return document.querySelector("main")}
@@ -516,7 +526,7 @@ $("wgo").disabled=true;wmsg("Please wait…",1);
 if($("wfg"))$("wfg").onclick=function(){var em=$("wem").value.trim();wEmail=em;if(!em){wmsg("Type your email above first.");return}
 auth.sendPasswordResetEmail(em).then(function(){wmsg("If an account exists for that email, we have sent a link to reset the password.",1)}).catch(function(e){wmsg(AE(e))})}}
 function loadScript(u){return new Promise(function(res,rej){var s=document.createElement("script");s.src=u;s.onload=res;s.onerror=rej;document.head.appendChild(s)})}
-$("board").hidden=!authOn;openWelcome();drawWelcome();
+$("ask").hidden=!(TUTOR_VISIBLE&&(TUTOR_URL||window.claude));$("board").hidden=!authOn;openWelcome();drawWelcome();
 if(authOn){loadScript(FB+"firebase-app-compat.js").then(function(){return loadScript(FB+"firebase-auth-compat.js")}).then(function(){
 firebase.initializeApp(FIREBASE_CONFIG);auth=firebase.auth();
 var dbReady=loadScript(FB+"firebase-firestore-compat.js").then(function(){db=firebase.firestore()}).catch(function(){db=null});
